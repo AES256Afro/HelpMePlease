@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Browser extension on a page with an error</title>
+<title>Browser extension connected to the support portal</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -18,45 +18,68 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 </style>
 </helmet>
 <div style="font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; color: #16211E; font-size: 16px; line-height: 1.45; width: 1280px; height: 800px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #8FA09A">
-<div style="flex: none; display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: #E3E9E6; border-bottom: 1px solid #B9C5C0"><div style="flex: 1; padding: 8px 14px; background: #FFFFFF; border-radius: 4px; font-size: 15px">riversidewater.example/pay</div><div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #0A3D32; color: #FFFFFF; border-radius: 4px; font-size: 15px">HelpMePlease</div></div>
+<div style="flex: none; display: flex; align-items: center; gap: 14px; padding: 10px 16px; background: #E3E9E6; border-bottom: 1px solid #B9C5C0"><div style="flex: 1; padding: 8px 14px; background: #FFFFFF; border-radius: 4px; font-size: 15px">oakwood-garden.example/events</div><div style="display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #0A3D32; color: #FFFFFF; border-radius: 4px; font-size: 15px">HelpMePlease</div></div>
 <div style="flex: 1 1 auto; min-height: 0; display: flex">
-<div style="flex: 1 1 auto; min-width: 0; padding: 36px 56px; background: #F6F7F9; box-sizing: border-box">
-<div style="font-size: 22px; font-weight: 700; color: #1B3A5C">Riverside Water</div>
-<div style="margin-top: 22px; padding: 28px; background: #FFFFFF; border: 1px solid #CDD3DB; display: flex; flex-direction: column; gap: 16px">
-<div style="font-size: 25px; font-weight: 700">Pay your bill</div>
-<div style="padding: 12px 14px; background: #F7E3DE; color: #6E1B08; box-shadow: {{errRing}}">Payment could not be processed. Error 402-B.</div>
-<div>Account holder<div style="margin-top: 4px; padding: 11px 12px; border: 1px solid #A9B3BF; background: {{nameBg}}; color: {{nameFg}}">{{nameText}}</div></div>
-<div>Card number<div style="margin-top: 4px; padding: 11px 12px; border: 1px solid #16211E; background: #16211E; color: #FFFFFF">Covered in the picture</div></div>
-<div>Amount due<div style="margin-top: 4px; padding: 11px 12px; border: 1px solid #A9B3BF; background: {{amtBg}}; color: {{amtFg}}">{{amtText}}</div></div>
-<div style="align-self: flex-start; padding: 12px 26px; background: #1B3A5C; color: #FFFFFF">Continue</div>
+<div style="flex: 1 1 auto; min-width: 0; padding: 32px 40px; background: #F6F7F9; box-sizing: border-box; box-shadow: {{shareRing}}">
+<div style="font-size: 15px; color: #4C5C57">Example website</div>
+<div style="margin-top: 6px; font-size: 24px; font-weight: 700; color: #1B3A5C">Oakwood Garden Club</div>
+<div style="margin-top: 20px; padding: 24px; background: #FFFFFF; border: 1px solid #CDD3DB; display: flex; flex-direction: column; gap: 14px"><div style="font-size: 21px; font-weight: 700">Events in January</div><div style="padding: 12px 14px; background: #F7E3DE; color: #6E1B08">The calendar could not be loaded.</div><div>Meetings are on the first Tuesday of the month at the library.</div></div>
 </div>
+<aside aria-label="HelpMePlease extension" style="flex: 0 0 540px; box-sizing: border-box; border-left: 1px solid #8FA09A; background: #FFFFFF; display: flex; flex-direction: column">
+<div style="flex: none; padding: 16px 24px; background: #0A3D32; color: #FFFFFF"><div style="font-size: 21px; font-weight: 700">HelpMePlease</div><div>Connected to Alex's support portal</div></div>
+<div role="tablist" style="flex: none; display: flex; border-bottom: 1px solid #CBD5D1"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="flex: 1; min-height: 50px; border: 0; background: #FFFFFF; color: #16211E; box-shadow: {{t.line}}; font-weight: {{t.weight}}">{{t.label}}</button></sc-for></div>
+<div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 16px">
+<sc-if value="{{asking}}" hint-placeholder-val="{{ true }}"><section aria-label="Request from Alex" style="padding: 16px 18px; border: 2px solid #16211E; border-radius: 4px; display: flex; flex-direction: column; gap: 10px"><h2 style="margin: 0; font-size: 19px">Alex is asking to see this tab</h2><div>Alex cannot see your browser until you select Allow. Other tabs are not shared.</div><div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{allow}}" style="min-height: 46px; padding: 0 18px; border-radius: 4px; font-size: 16px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; font-weight: 700">Allow</button><button type="button" onClick="{{deny}}" style="min-height: 46px; padding: 0 18px; border-radius: 4px; font-size: 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E">Do not allow</button></div></section></sc-if>
+<sc-if value="{{sharing}}" hint-placeholder-val="{{ false }}"><section aria-label="Tab sharing" style="padding: 14px 18px; background: #FFDF99; color: #3F2800; border-radius: 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px"><strong>Alex can see this tab</strong><button type="button" onClick="{{stop}}" style="min-height: 46px; padding: 0 18px; border-radius: 4px; font-size: 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E">Stop sharing</button></section></sc-if>
+<sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; background: #F7E3DE; color: #6E1B08; border-radius: 4px">Alex blocked all remote connections. Requests and messages still work.</div></sc-if>
+<sc-if value="{{list}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px"><h1 style="margin: 0; font-size: 21px">Your requests</h1><button type="button" onClick="{{toForm}}" style="min-height: 46px; padding: 0 18px; border-radius: 4px; font-size: 16px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; font-weight: 700">Ask for help</button></div>
+<div><sc-for list="{{mine}}" as="r" hint-placeholder-count="2"><button type="button" onClick="{{r.open}}" style="width: 100%; min-height: 66px; padding: 10px 0; border: 0; border-top: 1px solid #CBD5D1; background: #FFFFFF; color: #16211E; display: flex; align-items: center; justify-content: space-between; gap: 14px; text-align: left"><span><span style="display: block; font-weight: 700; color: #0B5D4B; text-decoration: underline">{{r.problem}}</span><span style="font-size: 15px; color: #4C5C57">{{r.time}}</span></span><span style="flex: none; padding: 3px 9px; border-radius: 4px; background: {{r.bg}}; color: {{r.fg}}; font-size: 14px">{{r.status}}</span></button></sc-for></div>
+<div style="font-size: 15px; color: #4C5C57">Includes requests you sent from the desktop app. The status is set in Alex's portal.</div>
+</sc-if>
+<sc-if value="{{form}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-size: 21px">Ask Alex for help</h1>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="e">What do you need help with?</label><textarea id="e" rows="3" value="{{draft}}" onChange="{{onDraft}}" style="padding: 10px; border: 1px solid #5F726B; border-radius: 4px; resize: none; background: #FFFFFF; color: #16211E"></textarea></div>
+<fieldset style="margin: 0; padding: 0; border: 0"><legend style="padding: 0; font-weight: 700">Send with the request (optional)</legend><sc-for list="{{include}}" as="c" hint-placeholder-count="3"><label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox" checked="{{c.on}}" onChange="{{c.flip}}" style="width: 22px; height: 22px; accent-color: #0B5D4B">{{c.label}}</label></sc-for></fieldset>
+<div style="font-size: 15px; color: #4C5C57">Text typed into forms and passwords are covered in the picture.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{send}}" style="min-height: 46px; padding: 0 18px; border-radius: 4px; font-size: 16px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; font-weight: 700">Send to Alex</button><button type="button" onClick="{{toList}}" style="min-height: 46px; padding: 0 18px; border-radius: 4px; font-size: 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E">Cancel</button></div>
+</sc-if>
+<sc-if value="{{chat}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-size: 21px">Messages with Alex</h1>
+<div role="log" style="display: flex; flex-direction: column; gap: 10px"><sc-for list="{{msgs}}" as="m" hint-placeholder-count="3"><div style="align-self: {{m.side}}; max-width: 85%; padding: 10px 14px; border-radius: 4px; background: {{m.bg}}; color: #16211E"><div style="font-size: 14px; color: #4C5C57">{{m.who}}</div>{{m.text}}</div></sc-for></div>
+<div style="margin-top: auto; display: flex; flex-direction: column; gap: 6px"><label for="m">Message</label><div style="display: flex; gap: 10px"><input id="m" value="{{draft}}" onChange="{{onDraft}}" style="flex: 1; min-width: 0; min-height: 46px; box-sizing: border-box; padding: 0 12px; border: 1px solid #5F726B; border-radius: 4px; background: #FFFFFF; color: #16211E"><button type="button" onClick="{{say}}" style="min-height: 46px; padding: 0 18px; border-radius: 4px; font-size: 16px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; font-weight: 700">Send</button></div></div>
+</sc-if>
+<sc-if value="{{link}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-size: 21px">Connection</h1>
+<dl style="margin: 0"><sc-for list="{{facts}}" as="f" hint-placeholder-count="4"><div style="display: flex; gap: 14px; padding: 11px 0; border-top: 1px solid #CBD5D1"><dt style="flex: 0 0 150px; color: #4C5C57">{{f.k}}</dt><dd style="margin: 0">{{f.v}}</dd></div></sc-for></dl>
+<h2 style="margin: 0; font-size: 18px">What Alex can do in this browser</h2>
+<div>See one tab after you allow it. Alex cannot select or type anything in the browser. Control of the computer needs the desktop app.</div>
+</sc-if>
 </div>
-<aside aria-label="HelpMePlease extension" style="flex: 0 0 420px; box-sizing: border-box; border-left: 1px solid #8FA09A; background: #FFFFFF; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
-<sc-if value="{{form}}" hint-placeholder-val="{{ true }}">
-<h1 style="margin: 0; font-size: 23px; line-height: 1.25">Ask Alex about this page</h1>
-<div style="display: flex; flex-direction: column; gap: 6px"><label for="e">What were you trying to do?</label><textarea id="e" rows="3" value="{{draft}}" onChange="{{onDraft}}" style="padding: 10px; border: 1px solid #5F726B; border-radius: 4px; resize: none"></textarea></div>
-<fieldset style="margin: 0; padding: 0; border: 0"><legend style="padding: 0; font-weight: 700">Send with the request</legend><sc-for list="{{include}}" as="c" hint-placeholder-count="3"><label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox" checked="{{c.on}}" onChange="{{c.flip}}" style="width: 22px; height: 22px; accent-color: #0B5D4B">{{c.label}}</label></sc-for></fieldset>
-<fieldset style="margin: 0; padding: 0; border: 0"><legend style="padding: 0; font-weight: 700">Cover in the picture</legend><div style="min-height: 44px; display: flex; align-items: center">Passwords and card numbers are always covered.</div><sc-for list="{{covers}}" as="c" hint-placeholder-count="2"><label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox" checked="{{c.on}}" onChange="{{c.flip}}" style="width: 22px; height: 22px; accent-color: #0B5D4B">{{c.label}}</label></sc-for></fieldset>
-<div style="margin-top: auto; display: flex; flex-direction: column; gap: 10px"><button type="button" onClick="{{send}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700; min-height: 50px; font-size: 18px">Send to Alex</button><button type="button" onClick="{{share}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px; min-height: 50px; font-size: 17px">{{shareLabel}}</button><span role="status" style="font-size: 15px; color: #44534E">{{shareText}}</span></div>
-</sc-if>
-<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
-<h1 style="margin: 0; font-size: 23px">Request sent</h1><p style="margin: 0">Alex received: {{sentList}}.</p><p style="margin: 0">Replies appear here and in the desktop app.</p><button type="button" onClick="{{again}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px">Send another request</button>
-</sc-if>
 </aside>
 </div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1280, "height": 800}}'>
 class Component extends DCLogic {
-constructor(p) { super(p); this.state = { sent: false, sharing: false, draft: '', inc: { 0: true, 1: true, 2: true }, cov: { 0: true } }; }
+constructor(p) { super(p); this.state = { view: 'list', asking: true, sharing: false, draft: '', inc: { 0: true, 1: true, 2: true }, sent: [], msgs: [ { who: 'You', text: 'The garden club calendar does not load. I tried it twice.' }, { who: 'Alex', text: 'I can look at it with you. Select Allow when the browser asks.' } ] }; }
 renderVals() {
 const s = this.state;
-const row = (key, labels) => labels.map((label, i) => ({ label, on: !!s[key][i], flip: () => this.setState({ [key]: { ...s[key], [i]: !s[key][i] } }) }));
-const include = row('inc', ['Picture of this page', 'Page address and error message', 'Browser name and version']);
-return { form: !s.sent, done: s.sent, draft: s.draft, onDraft: e => this.setState({ draft: e.target.value }), include, covers: row('cov', ['Account holder name', 'Amount due']),
-nameBg: s.cov[0] ? '#16211E' : '#FFFFFF', nameFg: s.cov[0] ? '#FFFFFF' : '#16211E', nameText: s.cov[0] ? 'Covered in the picture' : 'Priya Nair', amtBg: s.cov[1] ? '#16211E' : '#FFFFFF', amtFg: s.cov[1] ? '#FFFFFF' : '#16211E', amtText: s.cov[1] ? 'Covered in the picture' : '$64.20', errRing: s.inc[1] ? '0 0 0 3px #E08A00' : 'none',
-share: () => this.setState({ sharing: !s.sharing }), shareLabel: s.sharing ? 'Stop sharing this tab' : 'Share this tab', shareText: s.sharing ? 'Alex can see this tab only. Alex cannot control it.' : 'Alex can see this tab only, until you stop sharing.',
-send: () => this.setState({ sent: true }), again: () => this.setState({ sent: false, draft: '' }), sentList: ['your message', ...include.filter(c => c.on).map(c => c.label.toLowerCase())].join(', ') };
+const go = view => () => this.setState({ view, draft: '' });
+const include = ['Picture of this page', 'Page address', 'Browser name and version'].map((label, i) => ({ label, on: !!s.inc[i], flip: () => this.setState({ inc: { ...s.inc, [i]: !s.inc[i] } }) }));
+const look = { 'New': ['#FFDF99', '#4A2F00'], 'In progress': ['#0B5D4B', '#FFFFFF'], 'Closed': ['#E6EAE8', '#3D4A46'] };
+const requests = [...s.sent, { problem: 'Garden club calendar does not load', status: 'In progress', time: 'Sent 1 hour ago from this browser' }, { problem: 'Set up the new printer', status: 'Closed', time: 'Sent last week from the desktop app' }];
+const on = { list: 'Requests', form: 'Requests', chat: 'Messages', link: 'Connection' }[s.view];
+const say = text => [...s.msgs, { who: 'You', text }];
+return { tabs: [['Requests', 'list'], ['Messages', 'chat'], ['Connection', 'link']].map(([label, view]) => ({ label, on: on === label, line: on === label ? 'inset 0 -4px 0 #0B5D4B' : 'none', weight: on === label ? 700 : 400, pick: go(view) })),
+list: s.view === 'list', form: s.view === 'form', chat: s.view === 'chat', link: s.view === 'link', toForm: go('form'), toList: go('list'),
+mine: requests.map(r => ({ ...r, bg: look[r.status][0], fg: look[r.status][1], open: go('chat') })), include, draft: s.draft, onDraft: e => this.setState({ draft: e.target.value }),
+send: () => { const text = s.draft.trim(); if (!text) return; const files = include.filter(c => c.on).map(c => c.label.toLowerCase()).join(', '); this.setState({ view: 'list', draft: '', sent: [{ problem: text.slice(0, 60), status: 'New', time: 'Sent just now from this browser' }, ...s.sent], msgs: say(text + (files ? ' (Attached: ' + files + ')' : '')) }); },
+say: () => { if (s.draft.trim()) this.setState({ msgs: say(s.draft.trim()), draft: '' }); },
+asking: s.asking && s.view !== 'form', sharing: s.sharing, blocked: false, shareRing: s.sharing ? 'inset 0 0 0 5px #0B5D4B' : 'none',
+allow: () => this.setState({ asking: false, sharing: true }), deny: () => this.setState({ asking: false, msgs: say('I did not allow tab sharing.') }), stop: () => this.setState({ sharing: false }),
+facts: [{ k: 'Support portal', v: "Alex's home server" }, { k: 'You', v: 'Priya Nair' }, { k: 'Device', v: "Priya's MacBook" }, { k: 'Added with', v: "Alex's invitation" }, { k: 'Last contact', v: 'Just now' }],
+msgs: s.msgs.map(m => ({ ...m, side: m.who === 'You' ? 'flex-end' : 'flex-start', bg: m.who === 'You' ? '#DDEFE9' : '#EEF1F0' })) };
 }
 }
 </script>

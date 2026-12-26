@@ -25,7 +25,7 @@ Milestone 1 tests the largest risk, remote control on three systems, before anyt
 | Management portal | Browser, private network only | Screens 1 to 4 and 8 to 10 |
 | Desktop app | Windows, macOS, Linux | Family: request help, approve and stop sharing. Helper: the same app in helper mode, which holds the helper's certificate. |
 | Web page | Any browser | Requests, messages, photos, and screen viewing where the browser supports it |
-| Browser extension | Chrome, Edge, Firefox | Page picture with covered fields, tab sharing, messages |
+| Browser extension | Chrome, Edge, Firefox | Connects the browser to the support platform: requests and their status, messages, sharing one tab after approval, and an optional picture of the page |
 
 The desktop app uses Tauri 2 with a Rust core. Tauri 3 is still an alpha release.
 
