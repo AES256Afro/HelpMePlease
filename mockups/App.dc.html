@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Desktop app for friends and family</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#F1F4F3}
+a{color:#0B5D4B}a:hover{color:#073B30}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #E08A00;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; color: #16211E; font-size: 16px; line-height: 1.45; width: 960px; height: 760px; box-sizing: border-box; display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #8FA09A; font-size: 19px">
+<div style="height: 40px; flex: none; display: flex; align-items: center; padding: 0 14px; background: #E3E9E6; font-size: 15px; position: relative">
+<sc-if value="{{mac}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: flex; gap: 8px"><i style="width: 13px; height: 13px; border-radius: 50%; background: #E2574C"></i><i style="width: 13px; height: 13px; border-radius: 50%; background: #E5A93B"></i><i style="width: 13px; height: 13px; border-radius: 50%; background: #4FA85A"></i></span></sc-if>
+<span style="flex: 1; text-align: {{titleAlign}}">HelpMePlease</span>
+<sc-if value="{{notMac}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="92" height="14" viewBox="0 0 92 14" fill="none" stroke="#16211E" stroke-width="1.4"><path d="M2 8H13"></path><path d="M41 2H51V12H41Z"></path><path d="M79 2L89 12M89 2L79 12"></path></svg></sc-if>
+</div>
+<sc-if value="{{sharing}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 28px; background: #FFDF99; color: #3F2800"><span><strong>{{shareText}}</strong><br><span style="font-size: 17px">Check number 482 915. Alex should read you the same number.</span></span><button type="button" onClick="{{stop}}" style="min-height: 56px; padding: 0 24px; border: 1px solid #A3260B; background: #A3260B; color: #FFFFFF; border-radius: 4px; font-weight: 700; font-size: 20px">Stop sharing</button></div>
+</sc-if>
+<div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 32px 44px; display: flex; flex-direction: column; gap: 22px">
+<sc-if value="{{home}}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-size: 34px; line-height: 1.2">Hello Joan. What do you need help with?</h1>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+<sc-for list="{{topics}}" as="t" hint-placeholder-count="6"><button type="button" onClick="{{t.pick}}" style="min-height: 150px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; text-align: left; border: 2px solid #0B5D4B; border-radius: 4px; background: #FFFFFF; font-size: 20px; font-weight: 700; line-height: 1.25"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#0B5D4B" stroke-width="2.4"><path d="{{t.icon}}"></path></svg>{{t.label}}</button></sc-for>
+</div>
+<button type="button" onClick="{{scam}}" style="padding: 16px 20px; min-height: 76px; text-align: left; border: 2px solid #A3260B; border-radius: 4px; background: #FFFFFF; color: #7E1D08; font-size: 20px"><strong>Someone is asking me for money, a password or a code</strong><br><span style="font-size: 18px">Select this before you reply to them.</span></button>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 1px solid #CBD5D1; padding-top: 18px">
+<div><strong>Alex is available</strong><br>Usually replies within an hour</div>
+<div style="display: flex; gap: 10px"><button type="button" onClick="{{toChat}}" style="min-height: 56px; padding: 0 22px; border: 1px solid #5F726B; background: #FFFFFF; color: #16211E; border-radius: 4px; font-size: 20px">Messages</button><button type="button" onClick="{{toSafe}}" style="min-height: 56px; padding: 0 22px; border: 1px solid #5F726B; background: #FFFFFF; color: #16211E; border-radius: 4px; font-size: 20px">Who can connect</button></div>
+</div>
+</sc-if>
+<sc-if value="{{form}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-size: 32px; line-height: 1.2">{{topic}}</h1>
+<div style="display: flex; flex-direction: column; gap: 8px"><label for="what">What happened?</label><textarea id="what" rows="4" value="{{draft}}" onChange="{{onDraft}}" style="padding: 12px; border: 2px solid #5F726B; border-radius: 4px; font-size: 19px; resize: none"></textarea></div>
+<label style="display: flex; gap: 14px; align-items: center; min-height: 44px"><input type="checkbox" checked="{{pic}}" onChange="{{onPic}}" style="width: 26px; height: 26px; accent-color: #0B5D4B">Attach a picture of my screen</label>
+<sc-if value="{{pic}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 18px; align-items: center"><div role="img" aria-label="Screen picture with an open document. The password window is covered." style="width: 210px; height: 126px; flex: none; position: relative; background: #3F6E8C; border: 1px solid #16211E"><div style="position: absolute; left: 20px; top: 16px; width: 120px; height: 82px; background: #FFFFFF"></div><div style="position: absolute; right: 12px; bottom: 14px; width: 74px; height: 44px; background: #16211E"></div></div><span>This is the picture Alex will receive. Password windows are covered.</span></div></sc-if>
+<div style="display: flex; gap: 12px; margin-top: auto"><button type="button" onClick="{{send}}" style="min-height: 56px; padding: 0 24px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700; font-size: 20px">Send to Alex</button><button type="button" onClick="{{back}}" style="min-height: 56px; padding: 0 22px; border: 1px solid #5F726B; background: #FFFFFF; color: #16211E; border-radius: 4px; font-size: 20px">Go back</button></div>
+</sc-if>
+<sc-if value="{{chat}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; justify-content: space-between; align-items: center"><h1 style="margin: 0; font-size: 30px">Messages with Alex</h1><button type="button" onClick="{{back}}" style="min-height: 56px; padding: 0 22px; border: 1px solid #5F726B; background: #FFFFFF; color: #16211E; border-radius: 4px; font-size: 20px">Go back</button></div>
+<div style="display: flex; flex-direction: column; gap: 12px"><sc-for list="{{msgs}}" as="m" hint-placeholder-count="2"><div style="align-self: {{m.side}}; max-width: 76%; padding: 12px 16px; border-radius: 4px; background: {{m.bg}}"><div style="font-size: 16px; color: #44534E">{{m.who}}</div>{{m.text}}</div></sc-for></div>
+<sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Connection request" style="border: 2px solid #16211E; border-radius: 4px; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 24px">Alex is asking to connect to this computer</h2>
+<div>Alex cannot see your screen until you select one of the first two buttons.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{allowView}}" style="min-height: 56px; padding: 0 24px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700; font-size: 20px">Let Alex see my screen</button><button type="button" onClick="{{allowControl}}" style="min-height: 56px; padding: 0 22px; border: 1px solid #5F726B; background: #FFFFFF; color: #16211E; border-radius: 4px; font-size: 20px">See and use my computer</button><button type="button" onClick="{{deny}}" style="min-height: 56px; padding: 0 22px; border: 1px solid #5F726B; background: #FFFFFF; color: #16211E; border-radius: 4px; font-size: 20px">Do not allow</button></div>
+</section>
+</sc-if>
+<div style="display: flex; gap: 10px; margin-top: auto; align-items: flex-end"><div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><label for="m2">Message</label><input id="m2" value="{{draft}}" onChange="{{onDraft}}" style="min-height: 56px; box-sizing: border-box; padding: 0 14px; border: 2px solid #5F726B; border-radius: 4px; font-size: 19px"></div><button type="button" onClick="{{say}}" style="min-height: 56px; padding: 0 24px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700; font-size: 20px">Send</button></div>
+</sc-if>
+<sc-if value="{{scamView}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-size: 32px; line-height: 1.2">Do these things first</h1>
+<ol style="margin: 0; padding-left: 30px; display: flex; flex-direction: column; gap: 14px; font-size: 21px"><li>End the call, or stop replying to the message.</li><li>Do not give anyone a code, a password or a card number.</li><li>If someone else is connected to this computer, disconnect it from the internet.</li><li>If you already paid or shared a number, call your bank. Use the phone number printed on your card.</li></ol>
+<div>Alex will never ask you for a password, a code or money in this app.</div>
+<div style="display: flex; gap: 12px; margin-top: auto"><button type="button" onClick="{{urgent}}" style="min-height: 56px; padding: 0 24px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700; font-size: 20px">Tell Alex now</button><button type="button" onClick="{{back}}" style="min-height: 56px; padding: 0 22px; border: 1px solid #5F726B; background: #FFFFFF; color: #16211E; border-radius: 4px; font-size: 20px">Go back</button></div>
+</sc-if>
+<sc-if value="{{safe}}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-size: 32px; line-height: 1.2">Who can connect to this computer</h1>
+<div>Only Alex can ask to connect. You can change these settings at any time.<br>Alex's identity is confirmed by a certificate. This computer's certificate is active.</div>
+<div><sc-for list="{{rules}}" as="r" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 64px; border-top: 1px solid #CBD5D1"><span>{{r.label}}</span><button type="button" onClick="{{r.flip}}" aria-pressed="{{r.on}}" aria-label="{{r.label}}" style="min-width: 150px; min-height: 50px; padding: 0 16px; border: 1px solid {{r.bd}}; border-radius: 4px; background: {{r.bg}}; color: {{r.fg}}; font-size: 18px">{{r.word}}</button></div></sc-for></div>
+<div style="display: flex; gap: 12px; margin-top: auto"><button type="button" onClick="{{back}}" style="min-height: 56px; padding: 0 22px; border: 1px solid #5F726B; background: #FFFFFF; color: #16211E; border-radius: 4px; font-size: 20px">Go back</button><button type="button" onClick="{{block}}" style="min-height: 56px; padding: 0 22px; border: 1px solid #A3260B; background: #FFFFFF; color: #A3260B; border-radius: 4px; font-size: 20px; font-weight: 700">Block all connections</button></div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"platform": {"editor": "enum", "options": ["Windows", "macOS", "Linux"], "default": "Windows"}, "$preview": {"width": 960, "height": 760}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { view: 'home', topic: '', draft: '', pic: true, asking: true, share: '', off: { 3: true, 4: true }, msgs: [ { who: 'You', text: 'I pressed print three times and nothing came out.' }, { who: 'Alex', text: 'I can look at it now. Select a button below when you are ready.' } ] }; }
+renderVals() {
+const s = this.state; const os = this.props.platform ?? 'Windows';
+const go = view => () => this.setState({ view, draft: '' });
+const add = (text, extra) => this.setState({ msgs: [...s.msgs, { who: 'You', text }], view: 'chat', draft: '', ...(extra || {}) });
+const topics = [
+['Printer', 'M9 12V4H25V12M9 25H4V12H30V25H25M9 20H25V30H9Z'],
+['Internet or Wi-Fi', 'M3 13C11 5 23 5 31 13M8 19C13 14 21 14 26 19M13 25C15 23 19 23 21 25'],
+['Email', 'M3 7H31V27H3ZM3 8L17 19L31 8'],
+['Password or sign-in', 'M7 15H27V30H7ZM11 15V10C11 2 23 2 23 10V15'],
+['The computer is slow', 'M17 4A13 13 0 1 0 17 30A13 13 0 1 0 17 4M17 10V17L22 21'],
+['Something else', 'M4 5H30V24H16L9 30V24H4Z'] ].map(([label, icon]) => ({ label, icon, pick: () => this.setState({ view: 'form', topic: label, draft: '' }) }));
+const rules = ['See my screen', 'Use my mouse and keyboard', 'Open my Documents, Downloads and Pictures', 'Copy and paste between computers', 'Connect when I am not here'].map((label, i) => { const on = !s.off[i]; return { label, on, word: on ? (i === 4 ? 'Set hours only' : 'Ask me first') : 'Never', bg: on ? '#0B5D4B' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16211E', bd: on ? '#0B5D4B' : '#5F726B', flip: () => this.setState({ off: { ...s.off, [i]: on } }) }; });
+return { mac: os === 'macOS', notMac: os !== 'macOS', titleAlign: os === 'Windows' ? 'left' : 'center', topics, rules, topic: s.topic,
+home: s.view === 'home', form: s.view === 'form', chat: s.view === 'chat', scamView: s.view === 'scam', safe: s.view === 'safe',
+back: go('home'), toChat: go('chat'), toSafe: go('safe'), scam: go('scam'), draft: s.draft, onDraft: e => this.setState({ draft: e.target.value }), pic: s.pic, onPic: () => this.setState({ pic: !s.pic }),
+send: () => add(s.topic + (s.draft.trim() ? ': ' + s.draft : '') + (s.pic ? ' (screen picture attached)' : '')), say: () => { if (s.draft.trim()) add(s.draft); }, urgent: () => add('Someone is asking me for money, a password or a code. Please call me.'),
+asking: s.asking, sharing: !!s.share, shareText: s.share === 'control' ? 'Alex can see and use this computer' : 'Alex can see your screen',
+allowView: () => this.setState({ asking: false, share: 'view' }), allowControl: () => this.setState({ asking: false, share: 'control' }), deny: () => this.setState({ asking: false, msgs: [...s.msgs, { who: 'You', text: 'I did not allow the connection.' }] }), stop: () => this.setState({ share: '', asking: true }), block: () => this.setState({ off: { 0: true, 1: true, 2: true, 3: true, 4: true }, share: '' }),
+msgs: s.msgs.map(m => ({ ...m, side: m.who === 'You' ? 'flex-end' : 'flex-start', bg: m.who === 'You' ? '#DDEFE9' : '#EEF1F0' })) };
+}
+}
+</script>
+</body>
+</html>

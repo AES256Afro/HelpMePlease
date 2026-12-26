@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Device health</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#F1F4F3}
+a{color:#0B5D4B}a:hover{color:#073B30}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #E08A00;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; color: #16211E; font-size: 16px; line-height: 1.45; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F1F4F3">
+<div style="flex: 1 1 208px; box-sizing: border-box; padding: 24px 16px; background: #0A3D32; color: #FFFFFF; display: flex; flex-direction: column; gap: 28px">
+<div style="padding: 0 12px"><div style="font-size: 21px; font-weight: 700">HelpMePlease</div><div style="font-size: 14px; color: #C5DAD4">Management portal</div></div>
+<nav aria-label="Portal" style="display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Requests</a>
+<a href="Request.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Open session</a>
+<a href="People.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">People and devices</a>
+<a href="Health.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; background: #FFFFFF; color: #0A3D32; font-weight: 700">Device health</a>
+<a href="Certificates.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Certificates</a>
+<a href="Access.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Users and access</a>
+<a href="Security.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Security</a>
+</nav>
+<div style="margin-top: auto; padding: 0 12px; font-size: 14px; color: #C5DAD4">Runs on a home server, managed by BoxPilot<br>Server status: online</div>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2">Device health</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center"><span role="status" style="font-size: 15px">{{checked}}</span><button type="button" onClick="{{check}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700">Check now</button></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-label="Devices" style="flex: 1 1 250px; min-width: 0; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; overflow: hidden">
+<sc-for list="{{devices}}" as="d" hint-placeholder-count="5"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="display: block; width: 100%; min-height: 84px; padding: 12px 16px; text-align: left; border: 0; border-bottom: 1px solid #DCE3E0; background: {{d.bg}}"><strong>{{d.name}}</strong><br><span style="font-size: 15px; color: #44534E">{{d.seen}}</span><br><span style="display: inline-block; margin-top: 3px; padding: 2px 8px; border-radius: 3px; font-size: 14px; background: {{d.sbg}}; color: {{d.sfg}}">{{d.sum}}</span></button></sc-for>
+</section>
+<section aria-label="Selected device" style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px">
+<div style="padding: 20px 24px 12px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between"><div><h2 style="margin: 0; font-size: 23px">{{sel.name}}</h2><div style="color: #4C5C57">{{sel.os}}, {{sel.seen}}</div></div><div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="People.dc.html" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px; display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box">Permissions</a><a href="Request.dc.html" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px; display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box">Ask to connect</a></div></div>
+<sc-if value="{{web}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 12px 24px 24px">This device uses the web page, which does not report health information. Install the desktop app on a computer to see its status.</p></sc-if>
+<sc-if value="{{full}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; padding: 0 16px; border-bottom: 1px solid #CBD5D1"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height: 48px; padding: 0 14px; border: 0; background: transparent; font-weight: {{t.w}}; box-shadow: {{t.line}}">{{t.label}}</button></sc-for></div>
+<div style="padding: 14px 24px 22px">
+<sc-if value="{{msg}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0 0 12px; padding: 10px 12px; background: #DDEFE9; border-radius: 4px">{{msg}}</p></sc-if>
+<sc-if value="{{isStatus}}" hint-placeholder-val="{{ true }}">
+<sc-for list="{{checks}}" as="c" hint-placeholder-count="10"><div style="display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; min-height: 52px; border-bottom: 1px solid #DCE3E0"><span style="flex: 0 0 170px; font-weight: 700">{{c.label}}</span><span style="flex: 0 0 82px"><span style="padding: 3px 8px; border-radius: 3px; font-size: 14px; background: {{c.sbg}}; color: {{c.sfg}}">{{c.state}}</span></span><span style="flex: 1 1 220px">{{c.text}}</span><sc-if value="{{c.act}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{c.run}}" style="min-height: 44px; padding: 0 12px; font-size: 15px; border: 1px solid #8FA09A; border-radius: 4px; background: #FFFFFF">{{c.act}}</button></sc-if></div></sc-for>
+</sc-if>
+<sc-if value="{{isChanges}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0 0 6px">Changes in the last 30 days. Changes that you did not expect can become a request.</p>
+<sc-for list="{{changes}}" as="c" hint-placeholder-count="5"><div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid #DCE3E0"><div style="flex: 1 1 300px"><strong>{{c.text}}</strong><br><span style="font-size: 15px; color: #44534E">{{c.more}}</span></div><sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><span>{{c.done}}</span></sc-if><sc-if value="{{c.open}}" hint-placeholder-val="{{ true }}"><span style="display: flex; gap: 6px"><button type="button" onClick="{{c.ok}}" style="min-height: 44px; padding: 0 12px; font-size: 15px; border: 1px solid #8FA09A; border-radius: 4px; background: #FFFFFF">Expected</button><button type="button" onClick="{{c.ask}}" style="min-height: 44px; padding: 0 12px; font-size: 15px; border: 1px solid #8FA09A; border-radius: 4px; background: #FFFFFF">Create request</button></span></sc-if></div></sc-for>
+</sc-if>
+<sc-if value="{{isAlerts}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0 0 6px">You receive a notification when one of these conditions is met on this device.</p>
+<sc-for list="{{alerts}}" as="a" hint-placeholder-count="7"><div style="display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid #DCE3E0"><span>{{a.label}}</span><button type="button" onClick="{{a.flip}}" aria-pressed="{{a.on}}" aria-label="{{a.label}}" style="min-width: 62px; min-height: 44px; border: 1px solid {{a.bd}}; border-radius: 4px; background: {{a.bg}}; color: {{a.fg}}; font-weight: 700">{{a.word}}</button></div></sc-for>
+</sc-if>
+<sc-if value="{{isPriv}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px"><div><h3 style="margin: 0 0 8px; font-size: 18px">Collected</h3>Hardware and system version, disk, memory and battery, update, backup and antivirus status, names of installed programs, startup items and administrator accounts</div><div><h3 style="margin: 0 0 8px; font-size: 18px">Not collected</h3>File contents, messages, email, passwords, browsing history, location, camera and microphone</div></div>
+<p style="margin: 16px 0 0">{{sel.first}} sees the same information in the desktop app and can turn off health reports. Reports are deleted after 90 days.</p>
+</sc-if>
+</div>
+</sc-if>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 890}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { id: 0, tab: 'Status', msg: '', now: false, done: {}, off: { 6: true } }; }
+renderVals() {
+const s = this.state; const i = s.id;
+const st = { Good: ['#DDEFE9', '#0A3D32'], Check: ['#FFDF99', '#4A2F00'], Problem: ['#A3260B', '#FFFFFF'], 'No report': ['#E6EAE8', '#3D4A46'] };
+const dev = [
+{ name: "Walt's laptop", first: 'Walt', os: 'Linux Mint 22', seen: 'Online', sum: '1 problem, 2 to check', k: 'Problem' }, { name: "Joan's desktop", first: 'Joan', os: 'Windows 11', seen: 'Online', sum: '2 to check', k: 'Check' }, { name: "Priya's MacBook", first: 'Priya', os: 'macOS', seen: 'Online', sum: '1 to check', k: 'Check' },
+{ name: "Dev's phone", first: 'Dev', os: 'Android', seen: 'Seen yesterday', sum: 'No report', k: 'No report' }, { name: "Marlene's iPad", first: 'Marlene', os: 'iPadOS', seen: 'Seen yesterday', sum: 'No report', k: 'No report' } ];
+const G = 'Good', C = 'Check', P = 'Problem'; const web = i > 2; const d = dev[i];
+const data = [
+[['Disk space', P, '12 GB free of 236 GB', 'Clear temporary files'], ['Disk condition', G, 'No errors reported by the drive'], ['Memory', G, '8 GB, 52% used'], ['Battery', C, 'Holds 71% of its original capacity'], ['System updates', C, '4 updates available', 'Install updates'], ['Backup', G, 'Completed 2 days ago'], ['Antivirus and firewall', G, 'Firewall is on'], ['Disk encryption', G, 'On'], ['HelpMePlease app', G, 'Current version, certificate expires 3 Jan 2027'], ['Network', G, 'Wi-Fi, good signal']],
+[['Disk space', G, '212 GB free of 476 GB'], ['Disk condition', G, 'No errors reported by the drive'], ['Memory', G, '16 GB, 41% used'], ['Battery', G, 'Desktop computer, no battery'], ['System updates', G, 'Up to date'], ['Backup', C, 'Last completed 21 days ago', 'Start a backup'], ['Antivirus and firewall', G, 'On, updated today'], ['Disk encryption', G, 'On'], ['HelpMePlease app', G, 'Current version, certificate active'], ['Printer', C, 'Office printer is offline', 'Restart print service']],
+[['Disk space', G, '301 GB free of 494 GB'], ['Disk condition', G, 'No errors reported by the drive'], ['Memory', G, '16 GB, 58% used'], ['Battery', G, 'Holds 93% of its original capacity'], ['System updates', C, 'An update is waiting for a restart', 'Ask to restart'], ['Backup', G, 'Completed today'], ['Antivirus and firewall', G, 'On'], ['Disk encryption', G, 'On'], ['HelpMePlease app', G, 'Current version, certificate active'], ['Network', G, 'Wi-Fi, good signal']] ];
+const chg = [
+[['Program installed: FreePDF Toolbar', '24 Dec, 4:12 PM. Installed by Walt from the web.'], ['Startup item added: pdf-updater', '24 Dec, 4:12 PM. Starts each time the laptop is turned on.'], ['Browser extension added: Coupon Finder', '22 Dec, 10:30 AM. Can read all websites.'], ['System updated', '18 Dec, 9:00 AM. 11 packages updated.']],
+[['Program installed: Office printer driver', '25 Dec, 2:41 PM. Installed during your session.'], ['Default printer changed', '21 Dec, 11:18 AM. Changed from Home printer to Office printer.'], ['Backup drive disconnected', '4 Dec, 8:05 AM. Not connected since.']],
+[['Administrator account added: guest-admin', '23 Dec, 7:46 PM. Added in System Settings.'], ['System update downloaded', '23 Dec, 2:00 AM. Waiting for a restart.']] ];
+const tabs = ['Status', 'Changes', 'Alerts', 'Privacy'].map(l => ({ label: l, on: s.tab === l, w: s.tab === l ? 700 : 400, line: s.tab === l ? 'inset 0 -3px 0 #0B5D4B' : 'none', pick: () => this.setState({ tab: l, msg: '' }) }));
+return { devices: dev.map((x, n) => ({ ...x, on: n === i, bg: n === i ? '#E7F1EE' : '#FFFFFF', sbg: st[x.k][0], sfg: st[x.k][1], pick: () => this.setState({ id: n, msg: '', tab: 'Status' }) })), sel: d, web, full: !web, tabs, msg: s.msg,
+checked: s.now ? 'Checked now, 3 of 3 computers replied' : 'Checked 12 minutes ago, repeats every hour', check: () => this.setState({ now: true }),
+isStatus: s.tab === 'Status', isChanges: s.tab === 'Changes', isAlerts: s.tab === 'Alerts', isPriv: s.tab === 'Privacy',
+checks: (data[i] || []).map(([label, state, text, act]) => ({ label, state, text, act: act || '', sbg: st[state][0], sfg: st[state][1], run: () => this.setState({ msg: '"' + act + '" was sent to ' + d.first + ' for approval. It starts after ' + d.first + ' selects Allow.' }) })),
+changes: (chg[i] || []).map(([text, more], n) => { const k = i + '-' + n; return { text, more, done: s.done[k] || '', open: !s.done[k], ok: () => this.setState({ done: { ...s.done, [k]: 'Marked as expected' } }), ask: () => this.setState({ done: { ...s.done, [k]: 'Request created' } }) }; }),
+alerts: ['Disk has less than 10% free space', 'No backup for 14 days', 'Antivirus or firewall is turned off', 'An administrator account or remote access program is added', 'Certificate expires in 14 days', 'Security update is missing for 7 days', 'Device is offline for 7 days'].map((label, n) => { const on = !s.off[n]; return { label, on, word: on ? 'On' : 'Off', bg: on ? '#0B5D4B' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16211E', bd: on ? '#0B5D4B' : '#8FA09A', flip: () => this.setState({ off: { ...s.off, [n]: on } }) }; }) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Security and audit log</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#F1F4F3}
+a{color:#0B5D4B}a:hover{color:#073B30}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #E08A00;outline-offset:2px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{text-align:left;padding:8px 18px;border-top:1px solid #DCE3E0;vertical-align:middle}
+.t thead th{font-size:14px;color:#4C5C57;background:#F7F9F8}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; color: #16211E; font-size: 16px; line-height: 1.45; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F1F4F3">
+<div style="flex: 1 1 208px; box-sizing: border-box; padding: 24px 16px; background: #0A3D32; color: #FFFFFF; display: flex; flex-direction: column; gap: 28px">
+<div style="padding: 0 12px"><div style="font-size: 21px; font-weight: 700">HelpMePlease</div><div style="font-size: 14px; color: #C5DAD4">Management portal</div></div>
+<nav aria-label="Portal" style="display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Requests</a>
+<a href="Request.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Open session</a>
+<a href="People.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">People and devices</a>
+<a href="Health.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Device health</a>
+<a href="Certificates.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Certificates</a>
+<a href="Access.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Users and access</a>
+<a href="Security.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; background: #FFFFFF; color: #0A3D32; font-weight: 700">Security</a>
+</nav>
+<div style="margin-top: auto; padding: 0 12px; font-size: 14px; color: #C5DAD4">Runs on a home server, managed by BoxPilot<br>Server status: online</div>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2">Security and audit log</h1>
+<button type="button" onClick="{{toggleBlock}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #A3260B; background: {{blockBg}}; color: {{blockFg}}; border-radius: 4px; font-weight: 700">{{blockLabel}}</button>
+</div>
+<sc-if value="{{blocked}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 12px 14px; background: #F7E3DE; color: #6E1B08; border-radius: 4px">All remote connections are blocked and open sessions have ended. Messages still work.</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-labelledby="set" style="flex: 2 1 420px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; padding: 20px 22px">
+<h2 id="set" style="margin: 0 0 8px; font-size: 20px">Security settings</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 10px"><a href="Certificates.dc.html">Certificates</a><a href="Access.dc.html">Users and access</a></div>
+<sc-for list="{{settings}}" as="t" hint-placeholder-count="8"><div style="display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 9px 0; border-top: 1px solid #DCE3E0"><div><strong>{{t.label}}</strong><div style="font-size: 15px; color: #44534E">{{t.text}}</div></div><button type="button" onClick="{{t.flip}}" aria-pressed="{{t.on}}" aria-label="{{t.label}}" style="flex: 0 0 58px; min-height: 44px; border: 1px solid {{t.bd}}; border-radius: 4px; background: {{t.bg}}; color: {{t.fg}}; font-weight: 700">{{t.word}}</button></div></sc-for>
+</section>
+<section aria-labelledby="log" style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; overflow-x: auto">
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding: 16px 18px 12px">
+<h2 id="log" style="margin: 0; font-size: 20px">Audit log</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{kinds}}" as="k" hint-placeholder-count="5"><button type="button" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="min-height: 44px; padding: 0 12px; font-size: 15px; border: 1px solid {{k.bd}}; border-radius: 4px; background: {{k.bg}}; color: {{k.fg}}">{{k.label}}</button></sc-for></div>
+</div>
+<table class="t" style="width: 100%; min-width: 600px">
+<thead><tr><th scope="col" style="width: 19%">Time</th><th scope="col" style="width: 22%">Person</th><th scope="col" style="width: 59%">Activity</th></tr></thead>
+<tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="9"><tr><td>{{r.time}}</td><th scope="row">{{r.who}}</th><td><button type="button" onClick="{{r.pick}}" aria-expanded="{{r.open}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; text-align: left; color: #0B5D4B; text-decoration: underline; text-underline-offset: 3px">{{r.text}}</button><sc-if value="{{r.open}}" hint-placeholder-val="{{ false }}"><div style="padding: 4px 0 8px; font-size: 15px">{{r.more}}</div></sc-if></td></tr></sc-for></tbody>
+</table>
+<p style="margin: 0; padding: 12px 18px 16px; font-size: 15px; color: #44534E">Entries cannot be edited or deleted in the portal. Each person can read the entries for their own devices in the app.</p>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 970}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { blocked: false, kind: 'All', open: -1, off: { 5: true } }; }
+renderVals() {
+const s = this.state;
+const list = [
+['Certificate for sensitive tools', 'Users and devices without an active certificate can send messages only'],
+['Passkey or two-factor sign-in', 'Required for every helper account'],
+['Approve new helper devices', 'A new browser or computer needs approval from a device you already use'],
+['Portal on private network only', 'The management portal opens from the home network or VPN'],
+['One-time connection codes', 'Codes expire after 10 minutes and work once'],
+['Access when nobody is present', 'Turned on per device by its owner, within set hours'],
+['End inactive sessions', 'After 10 minutes without activity'],
+['Hide private windows', 'Password managers and banking sites are covered during a session'],
+['Scan transferred files', 'Files that fail the scan are not saved'],
+['Lock after failed sign-ins', '5 failed attempts lock the account for 15 minutes'] ];
+const settings = list.map(([label, text], i) => { const on = !s.off[i]; return { label, text, on, word: on ? 'On' : 'Off', bg: on ? '#0B5D4B' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16211E', bd: on ? '#0B5D4B' : '#8FA09A', flip: () => this.setState({ off: { ...s.off, [i]: on } }) }; });
+const log = [
+['2:41 PM', 'Joan Ellis', 'Files', 'File copied to Joan\'s desktop', 'Office printer driver.exe, 48 MB, saved in Documents. Malware scan passed. Joan approved the copy.'],
+['2:39 PM', 'Joan Ellis', 'Permissions', 'Control allowed', 'Mouse and keyboard access was allowed for this session only.'],
+['2:36 PM', 'Joan Ellis', 'Sessions', 'Session started', 'View only. Direct encrypted connection. The check number matched on both computers.'],
+['2:10 PM', 'You', 'Certificates', 'Certificate renewed', 'Joan\'s desktop received a new certificate, serial 4F:21:A8:1D, valid until 14 Mar 2027. The old certificate was revoked.'],
+['1:12 PM', 'You', 'Sign-ins', 'Signed in to the portal', 'Passkey, active certificate, home network.'],
+['11:05 AM', 'Walt Becker', 'Permissions', 'Control refused', 'Walt selected "Do not allow". The session stayed view only.'],
+['9:48 AM', 'Unknown', 'Sign-ins', 'Sign-in failed 5 times', 'The account was locked for 15 minutes and you received a notification.'],
+['Yesterday', 'Priya Nair', 'Sessions', 'Session ended by Priya', 'Priya selected Stop sharing after 18 minutes.'],
+['Yesterday', 'Marlene Ortiz', 'Permissions', 'Device approved', 'Marlene\'s iPad joined with a one-time link. The 6-digit number was confirmed.'] ];
+const kinds = ['All', 'Sessions', 'Permissions', 'Files', 'Certificates', 'Sign-ins'].map(l => ({ label: l, on: s.kind === l, bg: s.kind === l ? '#0B5D4B' : '#FFFFFF', fg: s.kind === l ? '#FFFFFF' : '#16211E', bd: s.kind === l ? '#0B5D4B' : '#8FA09A', pick: () => this.setState({ kind: l, open: -1 }) }));
+const rows = log.map((r, i) => ({ time: r[0], who: r[1], k: r[2], text: r[3], more: r[4], open: s.open === i, pick: () => this.setState({ open: s.open === i ? -1 : i }) })).filter(r => s.kind === 'All' || r.k === s.kind);
+return { settings, kinds, rows, blocked: s.blocked, toggleBlock: () => this.setState({ blocked: !s.blocked }), blockLabel: s.blocked ? 'Allow connections again' : 'Block all connections', blockBg: s.blocked ? '#FFFFFF' : '#A3260B', blockFg: s.blocked ? '#A3260B' : '#FFFFFF' };
+}
+}
+</script>
+</body>
+</html>

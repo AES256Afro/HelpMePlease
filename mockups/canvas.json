@@ -1,0 +1,137 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T22:00:00Z"
+ },
+ "title": "HelpMePlease mockups",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 860,
+   "title": "1. Management portal: requests",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Request.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 860,
+   "title": "2. Management portal: open session",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "People.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "3. Management portal: people and devices",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Security.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 970,
+   "title": "4. Management portal: security and audit log",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "App.dc.html": {
+   "x": 0,
+   "y": 1240,
+   "w": 960,
+   "h": 760,
+   "title": "5. Desktop app for Windows, macOS and Linux",
+   "is_interactive": true
+  },
+  "Phone.dc.html": {
+   "x": 1040,
+   "y": 1240,
+   "w": 390,
+   "h": 844,
+   "title": "6. Web page, no installation",
+   "is_interactive": true
+  },
+  "Extension.dc.html": {
+   "x": 1510,
+   "y": 1240,
+   "w": 1280,
+   "h": 800,
+   "title": "7. Browser extension",
+   "is_interactive": true
+  },
+  "Certificates.dc.html": {
+   "x": 0,
+   "y": 2480,
+   "w": 1440,
+   "h": 1090,
+   "title": "8. Management portal: certificates",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Access.dc.html": {
+   "x": 1520,
+   "y": 2480,
+   "w": 1440,
+   "h": 980,
+   "title": "9. Management portal: users and access",
+   "is_interactive": true,
+   "expand": "fill"
+  },
+  "Health.dc.html": {
+   "x": 3040,
+   "y": 2480,
+   "w": 1440,
+   "h": 890,
+   "title": "10. Management portal: device health",
+   "is_interactive": true,
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Request.dc.html",
+  "People.dc.html",
+  "Security.dc.html",
+  "App.dc.html",
+  "Phone.dc.html",
+  "Extension.dc.html",
+  "Certificates.dc.html",
+  "Access.dc.html",
+  "Health.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -240,
+   "text": "Management portal",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "t2": {
+   "x": 0,
+   "y": 990,
+   "text": "Tools for friends and family",
+   "kind": "title1",
+   "maxW": 2790
+  },
+  "t3": {
+   "x": 0,
+   "y": 2230,
+   "text": "Management portal: certificates, access and device health",
+   "kind": "title1",
+   "maxW": 4480
+  }
+ },
+ "designSystems": []
+}

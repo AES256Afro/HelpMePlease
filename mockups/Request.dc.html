@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open support session</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#F1F4F3}
+a{color:#0B5D4B}a:hover{color:#073B30}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #E08A00;outline-offset:2px}
+.q{border-collapse:separate;border-spacing:0;overflow:clip}
+.q th,.q td{text-align:left;padding:6px 8px;border-bottom:1px solid #D5DEE3;font-weight:400}
+.q thead th{font-weight:700}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; color: #16211E; font-size: 16px; line-height: 1.45; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F1F4F3">
+<div style="flex: 1 1 208px; box-sizing: border-box; padding: 24px 16px; background: #0A3D32; color: #FFFFFF; display: flex; flex-direction: column; gap: 28px">
+<div style="padding: 0 12px"><div style="font-size: 21px; font-weight: 700">HelpMePlease</div><div style="font-size: 14px; color: #C5DAD4">Management portal</div></div>
+<nav aria-label="Portal" style="display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Requests</a>
+<a href="Request.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; background: #FFFFFF; color: #0A3D32; font-weight: 700">Open session</a>
+<a href="People.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">People and devices</a>
+<a href="Health.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Device health</a>
+<a href="Certificates.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Certificates</a>
+<a href="Access.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Users and access</a>
+<a href="Security.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Security</a>
+</nav>
+<div style="margin-top: auto; padding: 0 12px; font-size: 14px; color: #C5DAD4">Runs on a home server, managed by BoxPilot<br>Server status: online</div>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between">
+<div><h1 style="margin: 0; font-size: 26px; line-height: 1.2">Printer does not print</h1>
+<div style="font-size: 15px; color: #4C5C57"><a href="People.dc.html">Joan Ellis</a>, Joan's desktop, Windows 11</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span role="status" style="font-size: 15px">{{status}}</span>
+<sc-if value="{{live}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{end}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #A3260B; background: #A3260B; color: #FFFFFF; border-radius: 4px; font-weight: 700">End session</button></sc-if>
+<sc-if value="{{ended}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{restart}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700">Ask to connect</button></sc-if>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<section aria-label="Remote screen" style="flex: 5 1 600px; min-width: 0; display: flex; flex-direction: column; border: 1px solid #16211E; border-radius: 4px; overflow: hidden; background: #16211E">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 10px; background: #FFFFFF; border-bottom: 1px solid #16211E">
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="7"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height: 44px; padding: 0 12px; border: 1px solid {{t.bd}}; border-radius: 4px; background: {{t.bg}}; color: {{t.fg}}; font-size: 15px">{{t.label}}</button></sc-for>
+</div>
+<p role="status" style="margin: 0; padding: 8px 12px; background: #FFDF99; color: #3F2800; font-size: 15px">{{note}}</p>
+<sc-if value="{{showFiles}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 auto; min-height: 480px; box-sizing: border-box; padding: 14px; background: #F1F4F3; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; flex: 1 1 auto">
+<sc-for list="{{sides}}" as="p" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; min-width: 0">
+<div style="padding: 10px 12px; border-bottom: 1px solid #CBD5D1"><h2 style="margin: 0; font-size: 17px">{{p.title}}</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px"><sc-for list="{{p.folders}}" as="d" hint-placeholder-count="3"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="min-height: 44px; padding: 0 10px; font-size: 14px; border: 1px solid {{d.bd}}; border-radius: 4px; background: {{d.bg}}">{{d.label}}</button></sc-for></div></div>
+<div style="flex: 1 1 auto; padding: 4px 12px">
+<sc-for list="{{p.files}}" as="f" hint-placeholder-count="4"><label style="display: flex; align-items: center; gap: 10px; min-height: 44px; border-bottom: 1px solid #DCE3E0; font-size: 15px"><input type="checkbox" checked="{{f.on}}" onChange="{{f.pick}}" style="width: 20px; height: 20px; accent-color: #0B5D4B"><span style="flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere">{{f.name}}</span><span style="color: #4C5C57; white-space: nowrap">{{f.size}}</span></label></sc-for>
+</div>
+<div style="padding: 10px 12px"><button type="button" onClick="{{p.copy}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700; width: 100%">{{p.action}}</button></div>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 15px">Joan allowed Documents, Downloads and Pictures. Other folders are not listed. Files are scanned for malware before they are saved, and every copy is recorded in the audit log.</p>
+</div>
+</sc-if>
+<sc-if value="{{showScreen}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; flex: 1 1 auto; min-height: 500px; background: #3F6E8C; overflow: hidden">
+<div style="position: absolute; left: 24px; top: 24px; display: flex; flex-direction: column; gap: 18px; color: #FFFFFF; font-size: 13px; text-align: center">
+<div style="width: 72px"><div style="width: 36px; height: 28px; margin: 0 auto 4px; background: #F2C14E"></div>Photos</div>
+<div style="width: 72px"><div style="width: 30px; height: 36px; margin: 0 auto 4px; background: #FFFFFF"></div>Recipes</div>
+</div>
+<div style="position: absolute; left: 15%; right: 6%; top: 24px; background: #FFFFFF; border: 1px solid #1F3B4D">
+<div style="padding: 9px 14px; background: #E8EDF0; font-size: 14px; font-weight: 700">Print queue: Office printer {{monitor}}</div>
+<div style="padding: 14px; font-size: 14px">
+<div style="padding: 10px 12px; margin-bottom: 12px; background: #F7E3DE; color: #6E1B08">Printer is offline. 3 documents are waiting.</div>
+<table class="q" style="width: 100%"><thead><tr><th scope="col" style="width: 50%">Document</th><th scope="col" style="width: 25%">Status</th><th scope="col" style="width: 25%">Pages</th></tr></thead>
+<tbody><tr><th scope="row">Garden club list</th><td>Error</td><td>2</td></tr><tr><th scope="row">Garden club list</th><td>Waiting</td><td>2</td></tr><tr><th scope="row">Garden club list</th><td>Waiting</td><td>2</td></tr></tbody></table>
+<div style="margin-top: 14px; display: flex; gap: 8px"><span style="padding: 7px 14px; border: 1px solid #7B8B94">Cancel all documents</span><span style="padding: 7px 14px; border: 1px solid #7B8B94">Printer settings</span></div>
+</div>
+</div>
+<div style="position: absolute; right: 6%; bottom: 56px; width: 330px; box-sizing: border-box; padding: 12px 14px; background: #16211E; color: #FFFFFF; font-size: 14px">Password manager<br>Hidden from the helper by Joan's settings</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: #DDE6EB; display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 13px"><span>Start</span><span>2:41 PM</span></div>
+</div>
+</sc-if>
+<sc-if value="{{ended}}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 auto; min-height: 480px; display: flex; align-items: center; justify-content: center; padding: 24px; color: #FFFFFF">The session has ended. Joan must select Allow before you can connect again.</div></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 6px 22px; padding: 10px 12px; background: #16211E; color: #FFFFFF; font-size: 14px"><span>End-to-end encrypted</span><span>Direct connection, 24 ms</span><span>Session check number: 482 915</span><span>Ends after 10 minutes without activity</span></div>
+</section>
+<section aria-label="Request details" style="flex: 2 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; display: flex; flex-direction: column">
+<div style="display: flex; border-bottom: 1px solid #CBD5D1">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="flex: 1 1 0; min-height: 48px; padding: 0 4px; border: 0; background: transparent; font-size: 15px; font-weight: {{t.w}}; box-shadow: {{t.line}}">{{t.label}}</button></sc-for>
+</div>
+<div style="padding: 16px; display: flex; flex-direction: column; gap: 12px; flex: 1 1 auto">
+<sc-if value="{{isMsg}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 10px; flex: 1 1 auto">
+<sc-for list="{{msgs}}" as="m" hint-placeholder-count="4"><div style="align-self: {{m.side}}; max-width: 88%; box-sizing: border-box; padding: 9px 12px; border-radius: 4px; background: {{m.bg}}"><div style="font-size: 14px; color: #44534E">{{m.who}}, {{m.time}}</div>{{m.text}}</div></sc-for>
+</div>
+<label for="msg" style="font-size: 15px">Message to Joan</label>
+<textarea id="msg" rows="2" value="{{draft}}" onChange="{{onDraft}}" style="padding: 10px; border: 1px solid #8FA09A; border-radius: 4px; resize: vertical"></textarea>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" onClick="{{send}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700">Send</button><button type="button" onClick="{{call}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px">{{callLabel}}</button></div>
+</sc-if>
+<sc-if value="{{isPerm}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0; font-size: 18px">Allowed in this session</h2>
+<p style="margin: 0; font-size: 15px">Joan approves each item on their computer and can withdraw it at any time.</p>
+<sc-for list="{{perms}}" as="p" hint-placeholder-count="7"><div style="display: flex; justify-content: space-between; gap: 10px; align-items: center; min-height: 44px; border-bottom: 1px solid #DCE3E0"><span>{{p.label}}</span><sc-if value="{{p.ok}}" hint-placeholder-val="{{ true }}"><strong>Allowed</strong></sc-if><sc-if value="{{p.no}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{p.ask}}" style="min-height: 44px; padding: 0 12px; border: 1px solid #8FA09A; border-radius: 4px; background: #FFFFFF">{{p.btn}}</button></sc-if></div></sc-for>
+</sc-if>
+<sc-if value="{{isDev}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0; font-size: 18px">Joan's desktop</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 10px"><dt>System</dt><dd style="margin: 0">Windows 11</dd><dt>Disk</dt><dd style="margin: 0">212 GB free of 476 GB</dd><dt>Memory</dt><dd style="margin: 0">16 GB, 41% used</dd><dt>Network</dt><dd style="margin: 0">Wi-Fi, good signal</dd><dt>Printer</dt><dd style="margin: 0">Office printer, offline</dd><dt>Last backup</dt><dd style="margin: 0">21 days ago</dd><dt>Antivirus</dt><dd style="margin: 0">On, updated today</dd></dl>
+</sc-if>
+<sc-if value="{{isLog}}" hint-placeholder-val="{{ false }}">
+<h2 style="margin: 0; font-size: 18px">Activity in this session</h2>
+<sc-for list="{{log}}" as="l" hint-placeholder-count="4"><div style="padding-bottom: 10px; border-bottom: 1px solid #DCE3E0"><span style="font-size: 14px; color: #4C5C57">{{l.time}}</span><br>{{l.text}}</div></sc-for>
+<a href="Security.dc.html">Open the full audit log</a>
+</sc-if>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 860}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { live: true, control: false, rec: false, mon: 1, files: false, lf: 'Printer drivers', rf: 'Documents', pick: {}, copied: {}, tab: 'Messages', draft: '', call: false, asked: {}, note: 'View only. Select Control to ask Joan for mouse and keyboard access.', msgs: [
+{ who: 'Joan', time: '2:31 PM', text: 'I pressed print three times and nothing came out. The printer light is on.' },
+{ who: 'You', time: '2:34 PM', text: 'I can look at it now. Select Allow when your computer asks.' },
+{ who: 'Joan', time: '2:36 PM', text: 'Done. I can see the green border.' } ], log: [
+{ time: '2:36 PM', text: 'Joan allowed screen viewing' }, { time: '2:36 PM', text: 'Session check number matched on both computers' }, { time: '2:34 PM', text: 'Connection requested' } ] }; }
+add(text, extra) { this.setState({ ...(extra || {}), note: text, log: [{ time: '2:41 PM', text }, ...this.state.log] }); }
+renderVals() {
+const s = this.state;
+const tool = (label, on, pick) => ({ label, on, pick: () => s.live && pick(), bg: on ? '#0B5D4B' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16211E', bd: on ? '#0B5D4B' : '#8FA09A' });
+const tools = [
+tool('View only', !s.control, () => this.add('View only. Mouse and keyboard access is off.', { control: false })),
+tool('Control', s.control, () => this.add('Joan allowed mouse and keyboard control.', { control: true })),
+tool('Monitor ' + s.mon + ' of 2', false, () => this.setState({ mon: s.mon === 1 ? 2 : 1 })),
+tool('Draw on screen', false, () => this.add('Drawing is on. Joan sees your marks.')),
+tool('File manager', s.files, () => this.add(s.files ? 'File manager closed.' : 'Joan allowed access to three folders on this computer.', { files: !s.files })),
+tool('Clipboard', false, () => this.add('Clipboard sharing requested. It is off until Joan allows it.')),
+tool('Run as administrator', false, () => this.add('Joan must type the administrator password on their own computer. You do not see it.')),
+tool('Restart and reconnect', false, () => this.add('Restart requested. Joan must allow the restart and the reconnection.')),
+tool(s.rec ? 'Stop recording' : 'Record', s.rec, () => this.add(s.rec ? 'Recording stopped. Saved to this request.' : 'Joan allowed recording. Both screens show that it is on.', { rec: !s.rec }))
+];
+const disk = {
+L: { 'Printer drivers': [['Office printer driver.exe', '48 MB'], ['Printer setup guide.pdf', '2 MB']], 'Tools': [['Disk check.exe', '6 MB'], ['Browser reset steps.pdf', '1 MB']] },
+R: { 'Documents': [['Garden club list.docx', '34 KB'], ['Insurance letter.pdf', '410 KB'], ['Phone numbers.xlsx', '18 KB']], 'Downloads': [['Printer manual.pdf', '5 MB'], ['Newsletter.pdf', '1 MB']], 'Pictures': [['Birthday 01.jpg', '3 MB'], ['Birthday 02.jpg', '3 MB']] } };
+const side = (k, cur, set, title, action, to, dest, where) => {
+const list = [...(disk[k][cur] || []), ...(s.copied[k + cur] || [])];
+return { title, action, folders: Object.keys(disk[k]).map(label => ({ label, on: label === cur, bg: label === cur ? '#DDEFE9' : '#FFFFFF', bd: label === cur ? '#0B5D4B' : '#8FA09A', pick: () => this.setState({ [set]: label }) })),
+files: list.map(([name, size]) => ({ name, size, on: !!s.pick[k + name], pick: () => this.setState({ pick: { ...s.pick, [k + name]: !s.pick[k + name] } }) })),
+copy: () => { const got = list.filter(f => s.pick[k + f[0]]); if (!got.length) { this.setState({ note: 'Select at least one file to copy.' }); return; }
+const key = to + dest; const had = [...(disk[to][dest] || []), ...(s.copied[key] || [])].map(f => f[0]); const fresh = got.filter(f => !had.includes(f[0]));
+this.add('Joan approved the copy. ' + got.map(f => f[0]).join(', ') + ' copied to ' + dest + ' on ' + where + '.', { pick: {}, copied: { ...s.copied, [key]: [...(s.copied[key] || []), ...fresh] } }); } }; };
+const sides = [side('L', s.lf, 'lf', 'Your computer', "Copy to Joan's computer", 'R', s.rf, "Joan's computer"), side('R', s.rf, 'rf', "Joan's computer", 'Copy to your computer', 'L', s.lf, 'your computer')];
+const tabs = ['Messages', 'Permissions', 'Device', 'Activity'].map(l => ({ label: l, on: s.tab === l, w: s.tab === l ? 700 : 400, line: s.tab === l ? 'inset 0 -3px 0 #0B5D4B' : 'none', pick: () => this.setState({ tab: l }) }));
+const perms = [['View screen', true], ['Mouse and keyboard', s.control], ['Clipboard', false], ['File manager, 3 folders', s.files], ['Computer sound', false], ['Restart and reconnect', false], ['Record the session', s.rec]].map(([label, ok]) => ({ label, ok, no: !ok, btn: s.asked[label] ? 'Requested' : 'Request', ask: () => this.setState({ asked: { ...s.asked, [label]: true } }) }));
+return { sides, showFiles: s.live && s.files, showScreen: s.live && !s.files, live: s.live, ended: !s.live, status: s.live ? (s.rec ? 'Connected for 5 min, recording' : 'Connected for 5 min') : 'Not connected', monitor: s.mon === 2 ? '(monitor 2)' : '', note: s.note, tools, tabs, perms, log: s.log,
+end: () => this.add('Session ended. All permissions from this session were removed.', { live: false, control: false, rec: false, files: false }), restart: () => this.add('Joan allowed screen viewing.', { live: true }),
+isMsg: s.tab === 'Messages', isPerm: s.tab === 'Permissions', isDev: s.tab === 'Device', isLog: s.tab === 'Activity',
+msgs: s.msgs.map(m => ({ ...m, side: m.who === 'You' ? 'flex-end' : 'flex-start', bg: m.who === 'You' ? '#DDEFE9' : '#EEF1F0' })), draft: s.draft, onDraft: e => this.setState({ draft: e.target.value }), send: () => { if (s.draft.trim()) this.setState({ msgs: [...s.msgs, { who: 'You', time: '2:41 PM', text: s.draft }], draft: '' }); }, call: () => this.setState({ call: !s.call }), callLabel: s.call ? 'End voice call' : 'Start voice call' };
+}
+}
+</script>
+</body>
+</html>

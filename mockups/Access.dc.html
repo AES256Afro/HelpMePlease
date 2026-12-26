@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Users and access</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#F1F4F3}
+a{color:#0B5D4B}a:hover{color:#073B30}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #E08A00;outline-offset:2px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid #DCE3E0;vertical-align:middle;font-weight:400}
+.t thead th{font-size:14px;color:#4C5C57}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; color: #16211E; font-size: 16px; line-height: 1.45; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F1F4F3">
+<div style="flex: 1 1 208px; box-sizing: border-box; padding: 24px 16px; background: #0A3D32; color: #FFFFFF; display: flex; flex-direction: column; gap: 28px">
+<div style="padding: 0 12px"><div style="font-size: 21px; font-weight: 700">HelpMePlease</div><div style="font-size: 14px; color: #C5DAD4">Management portal</div></div>
+<nav aria-label="Portal" style="display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Requests</a>
+<a href="Request.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Open session</a>
+<a href="People.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">People and devices</a>
+<a href="Health.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Device health</a>
+<a href="Certificates.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Certificates</a>
+<a href="Access.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; background: #FFFFFF; color: #0A3D32; font-weight: 700">Users and access</a>
+<a href="Security.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Security</a>
+</nav>
+<div style="margin-top: auto; padding: 0 12px; font-size: 14px; color: #C5DAD4">Runs on a home server, managed by BoxPilot<br>Server status: online</div>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2">Users and access</h1>
+<a href="Certificates.dc.html" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px; display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box">Certificates</a>
+</div>
+<p style="margin: 0; max-width: 820px">These are the accounts that can sign in to the portal and help other people. A user without an active certificate can send messages only. Sensitive tools stay locked until the certificate is deployed.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-label="Users" style="flex: 1 1 250px; min-width: 0; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; overflow: hidden">
+<sc-for list="{{users}}" as="u" hint-placeholder-count="3"><button type="button" onClick="{{u.pick}}" aria-pressed="{{u.on}}" style="display: block; width: 100%; min-height: 88px; padding: 12px 16px; text-align: left; border: 0; border-bottom: 1px solid #DCE3E0; background: {{u.bg}}"><strong>{{u.name}}</strong><br><span style="font-size: 15px; color: #44534E">{{u.role}}</span><br><span style="font-size: 15px; color: #44534E">{{u.cert}}</span></button></sc-for>
+</section>
+<section aria-label="Access for the selected user" style="flex: 3 1 560px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; padding: 22px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start"><div><h2 style="margin: 0; font-size: 23px">{{sel.name}}</h2><div style="color: #4C5C57">{{sel.role}}, {{sel.last}}</div></div><button type="button" onClick="{{suspend}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #A3260B; background: #FFFFFF; color: #A3260B; border-radius: 4px; font-weight: 700">{{suspendLabel}}</button></div>
+<div role="status" style="display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 4px; background: {{barBg}}; color: {{barFg}}"><span style="flex: 1 1 300px">{{bar}}</span><a href="Certificates.dc.html" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px; display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box">{{barLink}}</a></div>
+<div style="overflow-x: auto"><table class="t" style="width: 100%; min-width: 600px">
+<thead><tr><th scope="col" style="width: 34%">Tool</th><th scope="col" style="width: 19%">Allowed</th><th scope="col" style="width: 21%">Needs certificate</th><th scope="col" style="width: 26%">Current access</th></tr></thead>
+<tbody><sc-for list="{{tools}}" as="t" hint-placeholder-count="8"><tr><th scope="row">{{t.label}}</th>
+<td><button type="button" onClick="{{t.flip}}" aria-pressed="{{t.on}}" aria-label="Allow {{t.label}}" style="min-width: 62px; min-height: 44px; border: 1px solid {{t.bd}}; border-radius: 4px; background: {{t.bg}}; color: {{t.fg}}; font-weight: 700">{{t.word}}</button></td>
+<td>{{t.need}}</td><td><strong style="color: {{t.nowFg}}">{{t.now}}</strong></td></tr></sc-for></tbody>
+</table></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px 40px">
+<div><div style="margin-bottom: 6px">Access ends</div><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ends}}" as="e" hint-placeholder-count="3"><button type="button" onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="min-height: 44px; padding: 0 12px; font-size: 15px; border: 1px solid {{e.bd}}; border-radius: 4px; background: {{e.bg}}; color: {{e.fg}}">{{e.label}}</button></sc-for></div></div>
+<div><div style="margin-bottom: 6px">People this user can help</div><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{scope}}" as="e" hint-placeholder-count="5"><button type="button" onClick="{{e.pick}}" aria-pressed="{{e.on}}" style="min-height: 44px; padding: 0 12px; font-size: 15px; border: 1px solid {{e.bd}}; border-radius: 4px; background: {{e.bg}}; color: {{e.fg}}">{{e.label}}</button></sc-for></div></div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 980}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { id: 1, off: { '1-4': true, '1-5': true, '1-7': true, '2-2': true, '2-3': true, '2-4': true, '2-5': true, '2-7': true }, ends: {}, scope: { '1-0': true, '2-0': true, '1-3': true, '1-4': true, '2-1': true, '2-2': true }, susp: {}, note: '' }; }
+renderVals() {
+const s = this.state; const i = s.id;
+const list = [ { name: 'Alex', role: 'Administrator', cert: 'Certificate active', ok: true, last: 'signed in now' }, { name: 'Sam Reyes', role: 'Helper', cert: 'Certificate not deployed', ok: false, last: 'signed in 1 hour ago' }, { name: 'Dana Cole', role: 'Helper', cert: 'Certificate revoked', ok: false, last: 'signed in 19 Dec' } ];
+const u = list[i]; const susp = !!s.susp[i];
+const btn = on => ({ on, bg: on ? '#0B5D4B' : '#FFFFFF', fg: on ? '#FFFFFF' : '#16211E', bd: on ? '#0B5D4B' : '#8FA09A' });
+const tools = [['Messages', 0], ['View screen', 1], ['Mouse and keyboard', 1], ['File manager', 1], ['Run as administrator', 1], ['Access when nobody is present', 1], ['Device health', 1], ['Certificates and user accounts', 1]].map(([label, need], n) => { const k = i + '-' + n; const on = !s.off[k];
+const now = susp ? 'Suspended' : !on ? 'Not allowed' : need && !u.ok ? 'Locked until deployed' : 'Available';
+return { label, ...btn(on), word: on ? 'Yes' : 'No', need: need ? 'Always' : 'No', now, nowFg: now === 'Available' ? '#0B5D4B' : now === 'Not allowed' ? '#44534E' : '#8A2008', flip: () => { if (i === 0 && n === 7) this.setState({ note: 'Alex is the only administrator, so this tool cannot be turned off. Add a second administrator first.' }); else this.setState({ note: '', off: { ...s.off, [k]: on } }); } }; });
+return { sel: u, tools, users: list.map((x, n) => ({ ...x, cert: s.susp[n] ? 'Suspended' : x.cert, on: n === i, bg: n === i ? '#E7F1EE' : '#FFFFFF', pick: () => this.setState({ id: n, note: '' }) })),
+bar: s.note || (susp ? u.name + ' cannot sign in. Open sessions have ended.' : u.ok ? 'The certificate is active until 9 Mar 2027.' : i === 1 ? "Sam's laptop has no certificate. Only messages are available." : 'The certificate was revoked on 20 Dec because the tablet was lost. Only messages are available.'),
+barBg: u.ok && !susp && !s.note ? '#DDEFE9' : '#FFDF99', barFg: u.ok && !susp && !s.note ? '#16211E' : '#3F2800', barLink: u.ok ? 'View certificate' : 'Deploy certificate',
+suspend: () => { if (i === 0) this.setState({ note: 'The only administrator cannot be suspended.' }); else this.setState({ susp: { ...s.susp, [i]: !susp }, note: '' }); }, suspendLabel: susp ? 'Restore account' : 'Suspend account',
+ends: ['No end date', 'In 24 hours', 'In 7 days'].map((label, n) => ({ label, ...btn((s.ends[i] || 0) === n), pick: () => this.setState({ ends: { ...s.ends, [i]: n } }) })),
+scope: ['Joan', 'Walt', 'Priya', 'Dev', 'Marlene'].map((label, n) => { const k = i + '-' + n; return { label, ...btn(!s.scope[k]), pick: () => this.setState({ scope: { ...s.scope, [k]: !s.scope[k] } }) }; }) };
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>People and devices</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#F1F4F3}
+a{color:#0B5D4B}a:hover{color:#073B30}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #E08A00;outline-offset:2px}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; color: #16211E; font-size: 16px; line-height: 1.45; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F1F4F3">
+<div style="flex: 1 1 208px; box-sizing: border-box; padding: 24px 16px; background: #0A3D32; color: #FFFFFF; display: flex; flex-direction: column; gap: 28px">
+<div style="padding: 0 12px"><div style="font-size: 21px; font-weight: 700">HelpMePlease</div><div style="font-size: 14px; color: #C5DAD4">Management portal</div></div>
+<nav aria-label="Portal" style="display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Requests</a>
+<a href="Request.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Open session</a>
+<a href="People.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; background: #FFFFFF; color: #0A3D32; font-weight: 700">People and devices</a>
+<a href="Health.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Device health</a>
+<a href="Certificates.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Certificates</a>
+<a href="Access.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Users and access</a>
+<a href="Security.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Security</a>
+</nav>
+<div style="margin-top: auto; padding: 0 12px; font-size: 14px; color: #C5DAD4">Runs on a home server, managed by BoxPilot<br>Server status: online</div>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2">People and devices</h1>
+<button type="button" onClick="{{openAdd}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700">Add a person</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-label="People" style="flex: 1 1 250px; min-width: 0; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; overflow: hidden">
+<sc-for list="{{people}}" as="p" hint-placeholder-count="5"><button type="button" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="display: block; width: 100%; min-height: 64px; padding: 10px 16px; text-align: left; border: 0; border-bottom: 1px solid #DCE3E0; background: {{p.bg}}"><strong>{{p.name}}</strong><br><span style="font-size: 15px; color: #44534E">{{p.device}}, {{p.seen}}</span></button></sc-for>
+</section>
+<sc-if value="{{viewing}}" hint-placeholder-val="{{ true }}">
+<section aria-label="Device settings" style="flex: 3 1 540px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; padding: 22px 24px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px">
+<div><h2 style="margin: 0; font-size: 23px">{{sel.device}}</h2><div style="color: #4C5C57">{{sel.name}}, {{sel.os}}, {{sel.seen}}</div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><a href="Main.dc.html" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px; display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box">Requests from {{sel.first}}</a><a href="Health.dc.html" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px; display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box">Device health</a><a href="Request.dc.html" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700; display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box">Ask to connect</a></div>
+</div>
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 24px">
+<div><dt style="font-size: 15px; color: #4C5C57">Disk</dt><dd style="margin: 0">{{sel.disk}}</dd></div>
+<div><dt style="font-size: 15px; color: #4C5C57">Last backup</dt><dd style="margin: 0">{{sel.backup}}</dd></div>
+<div><dt style="font-size: 15px; color: #4C5C57">System updates</dt><dd style="margin: 0">{{sel.updates}}</dd></div>
+<div><dt style="font-size: 15px; color: #4C5C57">Installed</dt><dd style="margin: 0">{{sel.client}}</dd></div>
+<div><dt style="font-size: 15px; color: #4C5C57">Certificate</dt><dd style="margin: 0"><a href="Certificates.dc.html">{{sel.cert}}</a></dd></div>
+</dl>
+<div>
+<h3 style="margin: 0 0 4px; font-size: 18px">Permissions on this device</h3>
+<p style="margin: 0 0 10px; font-size: 15px">You can reduce these permissions here. {{sel.first}} must approve any increase on the device.</p>
+<sc-for list="{{perms}}" as="r" hint-placeholder-count="6"><div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; padding: 8px 0; border-top: 1px solid #DCE3E0"><span style="flex: 1 1 200px">{{r.label}}</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{r.opts}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="min-height: 44px; padding: 0 12px; font-size: 15px; border: 1px solid {{o.bd}}; border-radius: 4px; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button></sc-for></span></div></sc-for>
+</div>
+<sc-if value="{{pending}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 10px 12px; background: #FFDF99; color: #3F2800; border-radius: 4px">{{pending}}</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{revoke}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #A3260B; background: #FFFFFF; color: #A3260B; border-radius: 4px; font-weight: 700">Remove all access</button><a href="Security.dc.html" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px; display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box">Activity on this device</a></div>
+</section>
+</sc-if>
+<sc-if value="{{adding}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Add a person" style="flex: 3 1 540px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; padding: 22px 24px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 23px">Add a person</h2>
+<div style="display: flex; flex-direction: column; gap: 6px; max-width: 420px"><label for="nm">Name</label><input id="nm" value="{{name}}" onChange="{{onName}}" style="min-height: 44px; padding: 0 12px; border: 1px solid #8FA09A; border-radius: 4px"></div>
+<div><div style="margin-bottom: 8px">What will they use?</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{kinds}}" as="k" hint-placeholder-count="5"><button type="button" onClick="{{k.pick}}" aria-pressed="{{k.on}}" style="min-height: 44px; padding: 0 14px; border: 1px solid {{k.bd}}; border-radius: 4px; background: {{k.bg}}; color: {{k.fg}}">{{k.label}}</button></sc-for></div></div>
+<div style="padding: 16px; background: #F1F4F3; border-radius: 4px"><strong>{{kind.file}}</strong><p style="margin: 6px 0 0">{{kind.steps}}</p></div>
+<div><div>Invitation link</div><div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px"><code style="flex: 1 1 280px; box-sizing: border-box; min-height: 44px; padding: 11px 12px; border: 1px solid #8FA09A; border-radius: 4px; font-size: 15px; overflow-wrap: anywhere">https://[YOUR ADDRESS]/join/K7M4-2QXD</code><button type="button" onClick="{{copy}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700">{{copyLabel}}</button></div>
+<p style="margin: 8px 0 0; font-size: 15px">The link works once and expires in 24 hours. Confirm the 6-digit number with the person by phone before you approve the device.</p></div>
+<button type="button" onClick="{{closeAdd}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px; align-self: flex-start">Close</button>
+</section>
+</sc-if>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 900}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { id: 0, adding: false, name: '', kind: 0, copied: false, pending: '', set: {} }; }
+renderVals() {
+const s = this.state;
+const ppl = [
+{ name: 'Joan Ellis', first: 'Joan', device: "Joan's desktop", os: 'Windows 11', seen: 'online', disk: '212 GB free of 476 GB', backup: '21 days ago', updates: 'Up to date', client: 'Desktop app, extension' },
+{ name: 'Walt Becker', first: 'Walt', device: "Walt's laptop", os: 'Linux Mint 22', seen: 'online', disk: '12 GB free of 236 GB', backup: '2 days ago', updates: '4 updates available', client: 'Desktop app' },
+{ name: 'Priya Nair', first: 'Priya', device: "Priya's MacBook", os: 'macOS', seen: 'online', disk: '301 GB free of 494 GB', backup: 'Today', updates: 'Waiting for a restart', client: 'Desktop app, extension' },
+{ name: 'Dev Nair', first: 'Dev', device: "Dev's phone", os: 'Android', seen: 'seen yesterday', disk: 'Not reported by web page', backup: 'Not reported by web page', updates: 'Not reported by web page', client: 'Web page' },
+{ name: 'Marlene Ortiz', first: 'Marlene', device: "Marlene's iPad", os: 'iPadOS', seen: 'seen yesterday', disk: 'Not reported by web page', backup: 'Not reported by web page', updates: 'Not reported by web page', client: 'Web page' } ];
+const sel = { ...ppl[s.id], cert: ['Active until 14 Mar 2027', 'Expires 3 Jan 2027', 'Active until 2 Mar 2027', 'Web access token', 'Web access token'][s.id] }; const web = s.id > 2;
+const levels = ['Never', 'Ask each time', 'Always'];
+const names = ['View screen', 'Mouse and keyboard', 'File manager', 'Clipboard', 'Restart and reconnect', 'Connect when nobody is at the device'];
+const base = web ? [0, 0, 0, 0, 0, 0] : s.id === 1 ? [1, 0, 0, 0, 0, 0] : [1, 1, 1, 0, 1, 0];
+const perms = names.map((label, i) => { const key = s.id + '-' + i; const cur = s.set[key] ?? base[i];
+return { label, opts: (i === 5 ? ['Never', 'Within set hours', 'Always'] : levels).map((l, n) => ({ label: l, on: cur === n, bg: cur === n ? '#0B5D4B' : '#FFFFFF', fg: cur === n ? '#FFFFFF' : '#16211E', bd: cur === n ? '#0B5D4B' : '#8FA09A', pick: () => { if (web) this.setState({ pending: 'The web page supports messages, photos and screen sharing that the person starts. Remote access needs the desktop app on a computer.' }); else if (n > cur) this.setState({ pending: label + ': "' + l + '" was sent to ' + sel.first + ' for approval. The current permission applies until then.' }); else this.setState({ set: { ...s.set, [key]: n }, pending: label + ' is set to "' + l + '".' }); } })) }; });
+const kinds = [
+{ label: 'Windows', file: 'HelpMePlease.msi', steps: 'The invitation page downloads the installer. They open it, select Install, and type the number shown in this portal.' },
+{ label: 'macOS', file: 'HelpMePlease.dmg', steps: 'The invitation page downloads the app. On first use it opens System Settings at Screen Recording and Accessibility, where they turn on HelpMePlease.' },
+{ label: 'Linux', file: 'HelpMePlease.deb, .rpm or .AppImage', steps: 'The invitation page offers all three files. On Wayland, the system asks them to select a screen each time they share.' },
+{ label: 'Browser extension', file: 'Chrome, Edge and Firefox', steps: 'The invitation page links to the extension in the store for their browser. It sends page pictures and messages, and can share a tab.' },
+{ label: 'No installation', file: 'Web page', steps: 'The link opens a page for messages and photos. Computers, and iPhones and iPads with iOS 27 or later, can also share their screen for viewing. Android browsers cannot. Remote control needs the desktop app.' } ].map((k, i) => ({ ...k, on: s.kind === i, bg: s.kind === i ? '#0B5D4B' : '#FFFFFF', fg: s.kind === i ? '#FFFFFF' : '#16211E', bd: s.kind === i ? '#0B5D4B' : '#8FA09A', pick: () => this.setState({ kind: i }) }));
+return { sel, perms, kinds, kind: kinds[s.kind], people: ppl.map((p, i) => ({ ...p, on: i === s.id && !s.adding, bg: i === s.id && !s.adding ? '#E7F1EE' : '#FFFFFF', pick: () => this.setState({ id: i, adding: false, pending: '' }) })),
+adding: s.adding, viewing: !s.adding, openAdd: () => this.setState({ adding: true, copied: false }), closeAdd: () => this.setState({ adding: false }), name: s.name, onName: e => this.setState({ name: e.target.value }), copy: () => this.setState({ copied: true }), copyLabel: s.copied ? 'Copied' : 'Copy link', pending: s.pending,
+revoke: () => this.setState({ set: { ...s.set, ...Object.fromEntries(names.map((_, i) => [s.id + '-' + i, 0])) }, pending: 'All access to ' + sel.device + ' was removed. ' + sel.first + ' can still send messages.' }) };
+}
+}
+</script>
+</body>
+</html>

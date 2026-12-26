@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Certificates</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#F1F4F3}
+a{color:#0B5D4B}a:hover{color:#073B30}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #E08A00;outline-offset:2px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{text-align:left;padding:7px 14px;border-bottom:1px solid #DCE3E0;vertical-align:middle}
+.t thead th{font-size:14px;color:#4C5C57;background:#F7F9F8;padding:10px 14px}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; color: #16211E; font-size: 16px; line-height: 1.45; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F1F4F3">
+<div style="flex: 1 1 208px; box-sizing: border-box; padding: 24px 16px; background: #0A3D32; color: #FFFFFF; display: flex; flex-direction: column; gap: 28px">
+<div style="padding: 0 12px"><div style="font-size: 21px; font-weight: 700">HelpMePlease</div><div style="font-size: 14px; color: #C5DAD4">Management portal</div></div>
+<nav aria-label="Portal" style="display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Requests</a>
+<a href="Request.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Open session</a>
+<a href="People.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">People and devices</a>
+<a href="Health.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Device health</a>
+<a href="Certificates.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; background: #FFFFFF; color: #0A3D32; font-weight: 700">Certificates</a>
+<a href="Access.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Users and access</a>
+<a href="Security.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Security</a>
+</nav>
+<div style="margin-top: auto; padding: 0 12px; font-size: 14px; color: #C5DAD4">Runs on a home server, managed by BoxPilot<br>Server status: online</div>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2">Certificates</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><button type="button" onClick="{{toggleAuth}}" aria-expanded="{{auth}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px">Certificate authority</button><button type="button" onClick="{{renewAll}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700">Renew all certificates</button></div>
+</div>
+<sc-if value="{{note}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 12px 14px; background: #DDEFE9; border-radius: 4px">{{note}}</p></sc-if>
+<sc-if value="{{auth}}" hint-placeholder-val="{{ false }}">
+<section aria-label="Certificate authority" style="background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; padding: 18px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px 28px">
+<div><strong>Issued by</strong><br>HelpMePlease private authority on the home server</div>
+<div><strong>Authority valid until</strong><br>25 Dec 2031</div>
+<div><strong>Automatic renewal</strong><br>14 days before a certificate expires</div>
+<div><strong>Root key</strong><br>Encrypted, stored offline. Not kept on the home server.</div>
+<div><strong>Recovery kit</strong><br>Restores administrator access if every administrator device is lost<br><button type="button" onClick="{{kit}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px; margin-top: 8px">Create a new recovery kit</button></div>
+</section>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; border: 1px solid #CBD5D1; border-radius: 4px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="flex: 1 1 130px; min-height: 76px; padding: 10px 18px; text-align: left; border: 0; border-right: 1px solid #CBD5D1; background: {{f.bg}}; box-shadow: {{f.line}}"><span style="display: block; font-size: 26px; font-weight: 700; line-height: 1.15">{{f.count}}</span><span style="display: block; font-size: 15px">{{f.label}}</span></button></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-label="Certificate list" style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 620px">
+<thead><tr><th scope="col" style="width: 30%">Device</th><th scope="col" style="width: 21%">Type</th><th scope="col" style="width: 25%">Status</th><th scope="col" style="width: 24%">Expires</th></tr></thead>
+<tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="8"><tr>
+<th scope="row" style="background: {{r.bg}}"><button type="button" onClick="{{r.pick}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; text-align: left; color: #0B5D4B; font-weight: 700; text-decoration: underline; text-underline-offset: 3px">{{r.device}}</button></th>
+<td style="background: {{r.bg}}">{{r.type}}</td>
+<td style="background: {{r.bg}}"><span style="display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 14px; background: {{r.sbg}}; color: {{r.sfg}}">{{r.status}}</span></td>
+<td style="background: {{r.bg}}; font-size: 15px">{{r.exp}}</td>
+</tr></sc-for></tbody>
+</table>
+</section>
+<section aria-label="Selected certificate" style="flex: 2 1 380px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; padding: 20px; display: flex; flex-direction: column; gap: 14px">
+<div><h2 style="margin: 0; font-size: 21px">{{sel.device}}</h2><div style="font-size: 15px; color: #4C5C57">{{sel.person}}, {{sel.role}}</div></div>
+<dl style="margin: 0; display: grid; grid-template-columns: 116px 1fr; gap: 6px 12px; font-size: 15px">
+<dt style="color: #4C5C57">Status</dt><dd style="margin: 0; font-weight: 700">{{sel.status}}</dd>
+<dt style="color: #4C5C57">Expires</dt><dd style="margin: 0">{{sel.exp}}</dd>
+<dt style="color: #4C5C57">Serial number</dt><dd style="margin: 0">{{sel.serial}}</dd>
+<dt style="color: #4C5C57">Private key</dt><dd style="margin: 0">{{sel.key}}</dd>
+<dt style="color: #4C5C57">Last used</dt><dd style="margin: 0">{{sel.used}}</dd>
+</dl>
+<p style="margin: 0; padding: 10px 12px; background: #F1F4F3; border-radius: 4px; font-size: 15px">{{sel.effect}}</p>
+<sc-if value="{{canDeploy}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{deploy}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700; align-self: flex-start">Deploy {{sel.noun}}</button></sc-if>
+<sc-if value="{{waiting}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px"><div>Send this link to {{sel.person}}. It works once and expires in 30 minutes.</div><code style="padding: 11px 12px; border: 1px solid #8FA09A; border-radius: 4px; font-size: 15px; overflow-wrap: anywhere">https://[YOUR ADDRESS]/enroll/P3RX-9TKD</code><div>Number on the device: <strong style="font-size: 20px">604 218</strong><br>Ask {{sel.person}} to read the number by phone. Approve only if it matches.</div><div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" onClick="{{approve}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700">The number matches</button><button type="button" onClick="{{cancel}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px">Cancel deployment</button></div></div>
+</sc-if>
+<sc-if value="{{isLive}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" onClick="{{renew}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700">Renew now</button><button type="button" onClick="{{openEdit}}" aria-expanded="{{editing}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px">Edit and replace</button><button type="button" onClick="{{openRevoke}}" aria-expanded="{{revoking}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #A3260B; background: #FFFFFF; color: #A3260B; border-radius: 4px; font-weight: 700">Revoke</button></div>
+</sc-if>
+<sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #DCE3E0; padding-top: 14px">
+<div style="font-size: 15px">An issued certificate cannot be changed. Saving issues a new one and revokes the old one after the device confirms the new one.</div>
+<label for="dn">Device name</label><input id="dn" value="{{name}}" onChange="{{onName}}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8FA09A; border-radius: 4px; background: #FFFFFF">
+<div>Valid for</div><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{terms}}" as="t" hint-placeholder-count="3"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="min-height: 44px; padding: 0 14px; border: 1px solid {{t.bd}}; border-radius: 4px; background: {{t.bg}}; color: {{t.fg}}">{{t.label}}</button></sc-for></div>
+<label for="why">Reason, saved in the audit log</label><input id="why" value="{{reason}}" onChange="{{onReason}}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8FA09A; border-radius: 4px; background: #FFFFFF">
+<button type="button" onClick="{{replace}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700; align-self: flex-start">Issue replacement</button>
+</div>
+</sc-if>
+<sc-if value="{{revoking}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #DCE3E0; padding-top: 14px"><strong>{{revokeText}}</strong>
+<sc-if value="{{mayRevoke}}" hint-placeholder-val="{{ true }}"><label for="rw">Reason, saved in the audit log</label><input id="rw" value="{{reason}}" onChange="{{onReason}}" style="min-height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8FA09A; border-radius: 4px; background: #FFFFFF"><button type="button" onClick="{{revoke}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #A3260B; background: #A3260B; color: #FFFFFF; border-radius: 4px; font-weight: 700; align-self: flex-start">Revoke now</button></sc-if></div>
+</sc-if>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 1090}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { id: 2, filter: 'All', set: {}, note: '', auth: false, panel: '', name: '', reason: '', term: 90 }; }
+renderVals() {
+const s = this.state;
+const hw = 'Created in the device security chip. It cannot be exported.';
+const base = [
+{ id: 1, device: "Alex's MacBook", person: 'Alex', role: 'administrator', type: 'Certificate', status: 'Active', exp: '9 Mar 2027', serial: '4F:21:A8:0C', key: hw, used: 'Now' },
+{ id: 2, device: "Sam's laptop", person: 'Sam Reyes', role: 'helper', type: 'Certificate', status: 'Not deployed', exp: 'None', serial: 'None', key: 'Not created', used: 'Never' },
+{ id: 3, device: "Dana's tablet", person: 'Dana Cole', role: 'helper', type: 'Certificate', status: 'Revoked', exp: 'Revoked 20 Dec', serial: '4F:21:A7:93', key: 'Removed', used: '19 Dec 2026' },
+{ id: 4, device: "Joan's desktop", person: 'Joan Ellis', role: 'receives help', type: 'Certificate', status: 'Active', exp: '14 Mar 2027', serial: '4F:21:A8:1D', key: hw, used: '5 min ago' },
+{ id: 5, device: "Walt's laptop", person: 'Walt Becker', role: 'receives help', type: 'Certificate', status: 'Expires soon', exp: '3 Jan 2027', serial: '4F:21:A5:62', key: hw, used: '2 min ago' },
+{ id: 6, device: "Priya's MacBook", person: 'Priya Nair', role: 'receives help', type: 'Certificate', status: 'Active', exp: '2 Mar 2027', serial: '4F:21:A7:F0', key: hw, used: '1 min ago' },
+{ id: 7, device: "Dev's phone", person: 'Dev Nair', role: 'receives help', type: 'Access token', status: 'Active', exp: '21 Jan 2027', serial: 'Token ending 7QK2', key: 'Not used for a web page', used: 'Yesterday' },
+{ id: 8, device: "Marlene's iPad", person: 'Marlene Ortiz', role: 'receives help', type: 'Access token', status: 'Active', exp: '22 Jan 2027', serial: 'Token ending 3MXD', key: 'Not used for a web page', used: 'Yesterday' } ];
+const look = { 'Active': ['#0B5D4B', '#FFFFFF'], 'Expires soon': ['#FFDF99', '#4A2F00'], 'Not deployed': ['#DCE6F2', '#1B3A5C'], 'Waiting for device': ['#DCE6F2', '#1B3A5C'], 'Revoked': ['#F7E3DE', '#6E1B08'] };
+const all = base.map(c => ({ ...c, ...(s.set[c.id] || {}) }));
+const live = c => c.status === 'Active' || c.status === 'Expires soon';
+const match = (c, f) => f === 'All' || (f === 'Not deployed' ? c.status === 'Not deployed' || c.status === 'Waiting for device' : c.status === f);
+const cur = all.find(c => c.id === s.id); const token = cur.type === 'Access token'; const noun = token ? 'access token' : 'certificate';
+const helper = cur.role !== 'receives help';
+const effect = live(cur) ? (token ? 'This token allows messages, photos and screen sharing that the person starts.' : helper ? cur.person + ' can use the tools allowed in Users and access.' : 'Approved helpers can ask to connect to this device.') : (helper ? cur.person + ' can sign in and send messages. Sensitive tools are locked.' : 'Remote connections to this device are blocked.');
+const put = (x, note, more) => this.setState({ set: { ...s.set, [cur.id]: { ...(s.set[cur.id] || {}), ...x } }, note, panel: '', reason: '', ...(more || {}) });
+const until = { 30: '24 Jan 2027', 90: '25 Mar 2027', 365: '25 Dec 2027' };
+const fresh = d => ({ status: 'Active', exp: until[d], serial: token ? 'Token ending 9VWA' : '4F:21:A8:3E', key: token ? cur.key : hw, used: 'Now' });
+return { note: s.note, auth: s.auth, toggleAuth: () => this.setState({ auth: !s.auth }), kit: () => this.setState({ note: 'A new recovery kit was created. The previous kit no longer works. Print it and store it away from your devices.' }),
+rows: all.filter(c => match(c, s.filter)).map(c => ({ ...c, bg: c.id === s.id ? '#E7F1EE' : '#FFFFFF', sbg: look[c.status][0], sfg: look[c.status][1], pick: () => this.setState({ id: c.id, panel: '', note: '', reason: '' }) })),
+filters: ['All', 'Active', 'Expires soon', 'Not deployed', 'Revoked'].map(l => ({ label: l, count: all.filter(c => match(c, l)).length, on: s.filter === l, bg: s.filter === l ? '#E7F1EE' : '#FFFFFF', line: s.filter === l ? 'inset 0 -4px 0 #0B5D4B' : 'none', pick: () => this.setState({ filter: l }) })),
+sel: { ...cur, noun, effect }, canDeploy: cur.status === 'Not deployed' || cur.status === 'Revoked', waiting: cur.status === 'Waiting for device', isLive: live(cur),
+deploy: () => put({ status: 'Waiting for device', exp: 'None', serial: 'None' }, ''), cancel: () => put({ status: 'Not deployed' }, 'Deployment canceled. The link no longer works.'),
+approve: () => put(fresh(90), 'The ' + noun + ' is active on ' + cur.device + '.'), renew: () => put(fresh(90), cur.device + ' received a new ' + noun + '. The old one was revoked.'),
+editing: s.panel === 'edit' && live(cur), openEdit: () => this.setState({ panel: s.panel === 'edit' ? '' : 'edit', name: cur.device }), name: s.name, onName: e => this.setState({ name: e.target.value }), reason: s.reason, onReason: e => this.setState({ reason: e.target.value }),
+terms: [30, 90, 365].map(d => ({ label: d + ' days', on: s.term === d, bg: s.term === d ? '#0B5D4B' : '#FFFFFF', fg: s.term === d ? '#FFFFFF' : '#16211E', bd: s.term === d ? '#0B5D4B' : '#8FA09A', pick: () => this.setState({ term: d }) })),
+replace: () => put({ ...fresh(s.term), device: s.name.trim() || cur.device }, 'A replacement was issued for ' + (s.name.trim() || cur.device) + '. The old one was revoked.'),
+revoking: s.panel === 'revoke' && live(cur), openRevoke: () => this.setState({ panel: s.panel === 'revoke' ? '' : 'revoke' }), mayRevoke: cur.id !== 1,
+revokeText: cur.id === 1 ? 'This is the only administrator device. Add a second administrator device before you revoke this certificate.' : 'Open sessions with ' + cur.device + ' end immediately. The device must be enrolled again.',
+revoke: () => put({ status: 'Revoked', exp: 'Revoked 25 Dec', key: 'Removed' }, 'Access for ' + cur.device + ' was revoked.'),
+renewAll: () => { const n = {}; all.filter(live).forEach(c => { n[c.id] = { ...(s.set[c.id] || {}), status: 'Active', exp: '25 Mar 2027' }; }); this.setState({ set: { ...s.set, ...n }, panel: '', note: Object.keys(n).length + ' devices are receiving new certificates or tokens. Devices that are offline can use the old one until 1 Jan 2027.' }); } };
+}
+}
+</script>
+</body>
+</html>

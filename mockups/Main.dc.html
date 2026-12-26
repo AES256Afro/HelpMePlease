@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Requests dashboard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap">
+<style>
+body{margin:0;background:#F1F4F3}
+a{color:#0B5D4B}a:hover{color:#073B30}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #E08A00;outline-offset:2px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip}
+.t th,.t td{text-align:left;padding:10px 14px;border-bottom:1px solid #DCE3E0;vertical-align:middle}
+.t thead th{font-size:14px;color:#4C5C57;background:#F7F9F8}
+.t tbody tr:last-child th,.t tbody tr:last-child td{border-bottom:0}
+</style>
+</helmet>
+<div style="font-family: 'Atkinson Hyperlegible', Verdana, sans-serif; color: #16211E; font-size: 16px; line-height: 1.45; display: flex; flex-wrap: wrap; min-height: 100vh; background: #F1F4F3">
+<div style="flex: 1 1 208px; box-sizing: border-box; padding: 24px 16px; background: #0A3D32; color: #FFFFFF; display: flex; flex-direction: column; gap: 28px">
+<div style="padding: 0 12px"><div style="font-size: 21px; font-weight: 700">HelpMePlease</div><div style="font-size: 14px; color: #C5DAD4">Management portal</div></div>
+<nav aria-label="Portal" style="display: flex; flex-direction: column; gap: 4px">
+<a href="Main.dc.html" aria-current="page" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; background: #FFFFFF; color: #0A3D32; font-weight: 700">Requests</a>
+<a href="Request.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Open session</a>
+<a href="People.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">People and devices</a>
+<a href="Health.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Device health</a>
+<a href="Certificates.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Certificates</a>
+<a href="Access.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Users and access</a>
+<a href="Security.dc.html" style="display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 4px; text-decoration: none; color: #FFFFFF">Security</a>
+</nav>
+<div style="margin-top: auto; padding: 0 12px; font-size: 14px; color: #C5DAD4">Runs on a home server, managed by BoxPilot<br>Server status: online</div>
+</div>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.2">Requests</h1>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<label for="find" style="font-size: 15px">Search</label>
+<input id="find" type="search" value="{{query}}" onChange="{{onQuery}}" placeholder="Name, problem or device" style="min-height: 44px; width: 250px; box-sizing: border-box; padding: 0 12px; border: 1px solid #8FA09A; border-radius: 4px; background: #FFFFFF">
+<a href="People.dc.html" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px; display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box">Add a person</a>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border: 1px solid #CBD5D1; border-radius: 4px; background: #FFFFFF; overflow: hidden">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="flex: 1 1 130px; min-height: 76px; padding: 10px 18px; text-align: left; border: 0; border-right: 1px solid #CBD5D1; background: {{f.bg}}; box-shadow: {{f.line}}">
+<span style="display: block; font-size: 26px; font-weight: 700; line-height: 1.15">{{f.count}}</span>
+<span style="display: block; font-size: 15px">{{f.label}}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+<section aria-label="Request list" style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; overflow-x: auto">
+<table class="t" style="width: 100%; min-width: 640px">
+<thead><tr>
+<th scope="col" style="width: 21%">Person</th><th scope="col" style="width: 37%">Problem</th><th scope="col" style="width: 24%">Status</th><th scope="col" style="width: 18%">Received</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+<tr>
+<th scope="row" style="background: {{r.bg}}"><div>{{r.person}}</div><div style="font-size: 14px; font-weight: 400; color: #4C5C57">{{r.os}}</div></th>
+<td style="background: {{r.bg}}"><button type="button" onClick="{{r.pick}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; text-align: left; color: #0B5D4B; text-decoration: underline; text-underline-offset: 3px">{{r.problem}}</button></td>
+<td style="background: {{r.bg}}"><span style="display: inline-block; padding: 3px 8px; border-radius: 3px; font-size: 14px; background: {{r.sbg}}; color: {{r.sfg}}">{{r.status}}</span></td>
+<td style="background: {{r.bg}}; font-size: 15px">{{r.time}}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 24px 16px">No requests match this search and status.</p></sc-if>
+</section>
+<section aria-label="Selected request" style="flex: 2 1 340px; min-width: 0; box-sizing: border-box; background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div><h2 style="margin: 0; font-size: 21px; line-height: 1.25">{{sel.problem}}</h2>
+<div style="font-size: 15px; color: #4C5C57">{{sel.person}}, {{sel.time}}</div></div>
+<p style="margin: 0">{{sel.text}}</p>
+<dl style="margin: 0; display: grid; grid-template-columns: 116px 1fr; gap: 6px 12px; font-size: 15px">
+<dt style="color: #4C5C57">Device</dt><dd style="margin: 0"><a href="People.dc.html">{{sel.device}}</a></dd>
+<dt style="color: #4C5C57">System</dt><dd style="margin: 0">{{sel.os}}</dd>
+<dt style="color: #4C5C57">Sent from</dt><dd style="margin: 0">{{sel.from}}</dd>
+<dt style="color: #4C5C57">Attached</dt><dd style="margin: 0">{{sel.files}}</dd>
+<dt style="color: #4C5C57">Permission</dt><dd style="margin: 0">{{sel.perm}}</dd>
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="Request.dc.html" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700; display: inline-flex; align-items: center; text-decoration: none; box-sizing: border-box">Open request</a>
+<button type="button" onClick="{{toggleReply}}" style="min-height: 44px; padding: 0 16px; border: 1px solid #8FA09A; background: #FFFFFF; color: #16211E; border-radius: 4px">Reply</button>
+</div>
+<sc-if value="{{replying}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<label for="reply">Message to {{sel.person}}</label>
+<textarea id="reply" rows="3" value="{{draft}}" onChange="{{onDraft}}" style="padding: 10px; border: 1px solid #8FA09A; border-radius: 4px; resize: vertical"></textarea>
+<button type="button" onClick="{{send}}" style="min-height: 44px; padding: 0 18px; border: 1px solid #0B5D4B; background: #0B5D4B; color: #FFFFFF; border-radius: 4px; font-weight: 700; align-self: flex-start">Send message</button>
+</div>
+</sc-if>
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; padding: 10px 12px; background: #DDEFE9; border-radius: 4px">Message sent to {{sel.person}}.</p></sc-if>
+</section>
+</div>
+<section aria-labelledby="chk" style="background: #FFFFFF; border: 1px solid #CBD5D1; border-radius: 4px; padding: 18px 20px">
+<h2 id="chk" style="margin: 0 0 10px; font-size: 19px">Devices with a problem</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px 28px">
+<a href="Health.dc.html" style="display: block; padding: 8px 0; color: #16211E; text-decoration: none"><strong style="text-decoration: underline">Walt's laptop</strong><br>Disk is 94% full (12 GB free)</a>
+<a href="Health.dc.html" style="display: block; padding: 8px 0; color: #16211E; text-decoration: none"><strong style="text-decoration: underline">Joan's desktop</strong><br>Last backup was 21 days ago</a>
+<a href="Health.dc.html" style="display: block; padding: 8px 0; color: #16211E; text-decoration: none"><strong style="text-decoration: underline">Priya's MacBook</strong><br>macOS update is waiting for a restart</a>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1440, "height": 860}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { filter: 'All open', id: 1, query: '', replying: false, draft: '', sent: false }; }
+renderVals() {
+const s = this.state;
+const all = [
+{ id: 1, person: 'Joan Ellis', problem: 'Printer does not print', device: "Joan's desktop", os: 'Windows 11', status: 'New', time: '10 min ago', from: 'Desktop app', files: '1 screen picture', perm: 'View and control, ask each time', text: 'I pressed print three times and nothing came out. The printer light is on.' },
+{ id: 2, person: 'Walt Becker', problem: 'Caller asked for a sign-in code', device: "Walt's laptop", os: 'Linux Mint 22', status: 'New', time: '25 min ago', from: 'Desktop app', files: 'None', perm: 'View only, ask each time', text: 'A man said he was from the bank and wanted the code from my text messages. I hung up. Do I need to do anything?' },
+{ id: 3, person: 'Priya Nair', problem: 'Bill payment page shows an error', device: "Priya's MacBook", os: 'macOS', status: 'In progress', time: '1 hour ago', from: 'Browser extension', files: '1 page picture', perm: 'View and control, ask each time', text: 'The payment page stops after I select Continue. I tried it twice.' },
+{ id: 4, person: 'Dev Nair', problem: 'Phone does not join the Wi-Fi', device: "Dev's phone", os: 'Android', status: 'Waiting for reply', time: 'Yesterday', from: 'Web page', files: '2 photos', perm: 'Messages and photos only', text: 'It says the password is wrong, but it is the same one as on the TV.' },
+{ id: 5, person: 'Marlene Ortiz', problem: 'Email is missing from the inbox', device: "Marlene's iPad", os: 'iPadOS', status: 'Waiting for reply', time: 'Yesterday', from: 'Web page', files: '1 photo', perm: 'Messages, photos and screen viewing', text: 'I cannot find anything from before Tuesday.' },
+{ id: 6, person: 'Joan Ellis', problem: 'Set up video calls', device: "Joan's desktop", os: 'Windows 11', status: 'Closed', time: 'Monday', from: 'Desktop app', files: 'None', perm: 'View and control, ask each time', text: 'I want to call the grandchildren on Sunday.' },
+{ id: 7, person: 'Walt Becker', problem: 'Laptop is slow to start', device: "Walt's laptop", os: 'Linux Mint 22', status: 'Closed', time: 'Sunday', from: 'Desktop app', files: 'None', perm: 'View only, ask each time', text: 'It takes about five minutes before I can open anything.' }
+];
+const look = { 'New': ['#FFDF99', '#4A2F00'], 'In progress': ['#0B5D4B', '#FFFFFF'], 'Waiting for reply': ['#DCE6F2', '#1B3A5C'], 'Closed': ['#E6EAE8', '#3D4A46'] };
+const match = (r, f) => f === 'All open' ? r.status !== 'Closed' : r.status === f;
+const q = s.query.toLowerCase();
+const rows = all.filter(r => match(r, s.filter) && (r.person + r.problem + r.device + r.os).toLowerCase().includes(q)).map(r => ({ ...r, bg: r.id === s.id ? '#E7F1EE' : '#FFFFFF', sbg: look[r.status][0], sfg: look[r.status][1], pick: () => this.setState({ id: r.id, replying: false, sent: false, draft: '' }) }));
+const filters = ['All open', 'New', 'In progress', 'Waiting for reply', 'Closed'].map(l => ({ label: l, count: all.filter(r => match(r, l)).length, on: s.filter === l, bg: s.filter === l ? '#E7F1EE' : '#FFFFFF', line: s.filter === l ? 'inset 0 -4px 0 #0B5D4B' : 'none', pick: () => this.setState({ filter: l }) }));
+return { rows, filters, empty: rows.length === 0, sel: all.find(r => r.id === s.id), query: s.query, onQuery: e => this.setState({ query: e.target.value }), replying: s.replying, toggleReply: () => this.setState({ replying: !s.replying, sent: false }), draft: s.draft, onDraft: e => this.setState({ draft: e.target.value }), send: () => { if (s.draft.trim()) this.setState({ sent: true, replying: false, draft: '' }); }, sent: s.sent };
+}
+}
+</script>
+</body>
+</html>
